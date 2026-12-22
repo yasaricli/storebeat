@@ -1,13 +1,13 @@
 {
   "name": "storebeat",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "next dev -p 4300",
     "build": "next build",
     "start": "next start -p 4300",
-    "test": "node lib/links.test.js && node lib/snapshot.test.js && node lib/marks.test.js && node lib/events.test.js && node src/utils/shortcuts.test.js && node src/utils/layout.test.js && node src/utils/settings.test.js && node src/i18n/i18n.test.js",
+    "test": "node lib/links.test.js && node lib/snapshot.test.js && node lib/marks.test.js && node lib/keywords.test.js && node lib/events.test.js && node src/utils/shortcuts.test.js && node src/utils/layout.test.js && node src/utils/settings.test.js && node src/utils/csv.test.js && node src/utils/topics.test.js && node src/i18n/i18n.test.js",
     "notify:test": "node --env-file=.env -e \"import('./lib/notify.js').then((n) => n.notify('Storebeat is connected'))\""
   },
   "dependencies": {

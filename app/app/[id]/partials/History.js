@@ -1,6 +1,9 @@
 // Components
 import StoreIcon from "@/components/StoreIcon";
 
+// Partials
+import Listing from "./Listing";
+
 // Hooks
 import useLang from "@/hooks/useLang";
 
@@ -26,7 +29,10 @@ const History = ({ stores, settings: { store } }) => {
   const { t, fmtDate, fmtNumber, fmtScore } = lang;
   const entries = stores
     .filter((s) => store === "all" || s.key === store)
-    .flatMap((s) => s.history.map((entry, i) => ({ ...entry, store: s.key, changes: changesOf(entry, s.history[i - 1], lang) })))
+    .flatMap((s) => [
+      ...s.history.map((entry, i) => ({ ...entry, store: s.key, changes: changesOf(entry, s.history[i - 1], lang) })),
+      ...(s.changes ?? []).map((listing) => ({ date: listing.date, store: s.key, listing })),
+    ])
     .sort((a, b) => b.date.localeCompare(a.date));
 
   return (
@@ -47,17 +53,25 @@ const History = ({ stores, settings: { store } }) => {
           </thead>
           <tbody>
             {entries.map((e) => (
-              <tr key={e.store + e.date}>
+              <tr key={e.store + e.date + (e.listing?.field ?? "")}>
                 <td>{fmtDate(e.date)}</td>
                 <td>
                   <span>
                     <StoreIcon store={e.store} /> {STORE_NAMES[e.store]}
                   </span>
                 </td>
-                <td>{e.version}</td>
-                <td>{fmtScore(e.score, 2)}</td>
-                <td>{fmtNumber(e.ratings)}</td>
-                <td>{e.changes.join(", ")}</td>
+                {e.listing ? (
+                  <td colSpan={4}>
+                    <Listing change={e.listing} />
+                  </td>
+                ) : (
+                  <>
+                    <td>{e.version}</td>
+                    <td>{fmtScore(e.score, 2)}</td>
+                    <td>{fmtNumber(e.ratings)}</td>
+                    <td>{e.changes.join(", ")}</td>
+                  </>
+                )}
               </tr>
             ))}
           </tbody>

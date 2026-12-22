@@ -33,3 +33,13 @@
   tr:last-child td { border-bottom: 0; }
   td span { display: inline-flex; align-items: center; gap: 6px; }
 }
+
+.diff {
+  max-width: 70ch;
+  white-space: normal;
+
+  summary { cursor: pointer; }
+  del, ins { display: block; margin-top: 4px; padding: 4px 10px; border-radius: 6px; text-decoration: none; }
+  del { background: color-mix(in srgb, var(--score-1) 16%, transparent); &::before { content: "− "; } }
+  ins { background: color-mix(in srgb, var(--score-5) 16%, transparent); &::before { content: "+ "; } }
+}

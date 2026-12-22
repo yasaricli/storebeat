@@ -1,0 +1,53 @@
+.hint { margin: 4px 0 14px; color: var(--text-2); font-size: 14px; }
+
+.charts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  &:not(:empty) { margin-bottom: 14px; }
+  li { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 10px; background: var(--sunken); font-size: 14px; }
+}
+
+.rank {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  b { font-size: 16px; }
+  small { display: inline-flex; align-items: center; color: var(--score-1); font-size: 13px; font-weight: 600; &[data-up] { color: var(--score-5); } }
+}
+
+.none { color: var(--text-2); }
+
+.trend { display: block; polyline { fill: none; stroke: var(--ios); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; &[data-store="android"] { stroke: var(--android); } } }
+
+.scroll {
+  overflow-x: auto;
+  margin-bottom: 14px;
+
+  table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  th { color: var(--text-2); font-weight: 500; text-align: left; }
+  th, td { height: 44px; padding: 0 20px 0 0; border-bottom: 1px solid var(--line); }
+  td:first-child { font-weight: 550; }
+  th:last-child, td:last-child { width: 1%; padding: 0; }
+}
+
+.rival {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: 16px;
+  color: var(--text-2);
+
+  span { display: inline-flex; align-items: center; gap: 4px; color: var(--text); }
+}
+
+.form {
+  display: flex;
+  gap: 8px;
+
+  input { flex: 1; min-width: 0; max-width: 320px; height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--sunken); font-size: 14px; }
+}
+
+.error { margin-top: 10px; color: var(--danger); font-size: 14px; }

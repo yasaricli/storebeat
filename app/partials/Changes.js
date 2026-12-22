@@ -28,6 +28,9 @@ const Changes = ({ apps, settings: { days } }) => {
               {r.released && <p>{t.changes.released(r.version, fmtDate(r.updatedAt))}</p>}
               <p>{t.changes.newReviews(r.newReviews)}</p>
               {!!r.ratingsAdded && <p>{t.changes.ratings(fmtSigned(r.ratingsAdded))}</p>}
+              {r.listing.map((field, i) => (
+                <p key={i}>{t.history.listing[field]}</p>
+              ))}
               {r.scoreFrom !== r.scoreTo && <p>{t.changes.score(fmtScore(r.scoreFrom, 2), fmtScore(r.scoreTo, 2))}</p>}
               {/* until that many days have passed, ratings are compared with the day tracking started */}
               {Date.now() - new Date(r.history[0].date) < days * DAY && <small>{t.changes.since(fmtDate(r.history[0].date))}</small>}

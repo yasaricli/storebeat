@@ -7,10 +7,13 @@ import { ArrowLeft, Trash2 } from "lucide-react";
 // Components
 import Board from "@/components/Board";
 import ConfirmDialog from "@/components/ConfirmDialog";
+import Countries from "@/components/Countries";
+import Keywords from "@/components/Keywords";
 import Pulse from "@/components/Pulse";
 import Reviews from "@/components/Reviews";
 import StoreIcon from "@/components/StoreIcon";
 import StorePanel from "@/components/StorePanel";
+import Topics from "@/components/Topics";
 import Versions from "@/components/Versions";
 
 // Partials
@@ -103,8 +106,11 @@ const AppPage = () => {
               </section>
             ),
           },
+          { id: "keywords", kind: "keywords", title: t.keywords.title, wide: true, content: (settings) => <Keywords app={app} settings={settings} /> },
+          { id: "topics", kind: "topics", title: t.topics.title, content: (settings) => <Topics reviews={reviews} names={stores.map((s) => s.name)} settings={settings} /> },
+          ...(app.countries?.length ? [{ id: "countries", kind: "countries", title: t.countries.title, content: (settings) => <Countries countries={app.countries} settings={settings} /> }] : []),
           { id: "versions", kind: "versions", title: t.versions.title, content: (settings) => <Versions app={app} settings={settings} /> },
-          { id: "history", kind: "history", title: t.history.title, content: (settings) => <History stores={stores} settings={settings} /> },
+          { id: "history", kind: "history", title: t.history.title, wide: true, content: (settings) => <History stores={stores} settings={settings} /> },
           { id: "reviews", kind: "reviews", title: t.reviews.title, full: true, content: (settings) => <Reviews reviews={reviews} settings={settings} /> },
         ]}
       />

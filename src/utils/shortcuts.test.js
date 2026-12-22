@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { changesOf, columnsOf, versionsOf, fold } from "./shortcuts.js";
+import { changesOf, columnsOf, diffLines, versionsOf, fold } from "./shortcuts.js";
 
 const now = Date.parse("2026-12-20T00:00:00Z");
 const entry = (date, ratings, score) => ({ date, ratings, score, version: "1" });
@@ -12,12 +12,12 @@ const store = {
 };
 
 // compared with the last state before the week began
-assert.deepEqual(changesOf(store, 7, now), { released: true, newReviews: 1, ratingsAdded: 30, scoreFrom: 4.2, scoreTo: 4.1 });
+assert.deepEqual(changesOf(store, 7, now), { released: true, newReviews: 1, ratingsAdded: 30, listing: [], scoreFrom: 4.2, scoreTo: 4.1 });
 // tracked for less than a week: compared with the first check; an app without ratings has no score
 assert.deepEqual(changesOf({ ...store, score: null, ratings: 0, updatedAt: "2026-01-01T00:00:00Z", reviews: [], history: [entry("2026-12-19T00:00:00.000Z", 0, null)] }, 7, now), {
   released: false,
   newReviews: 0,
-  ratingsAdded: 0,
+  ratingsAdded: 0, listing: [],
   scoreFrom: null,
   scoreTo: null,
 });
@@ -32,5 +32,7 @@ assert.equal(fold("İade"), "iade");
 // first moment, a border and the last moment
 const at = (ms, score) => ({ date: new Date(ms).toISOString(), score });
 assert.deepEqual(columnsOf([at(0, 5), at(50, 1), at(100, 1)], 0, 100, 2).map((c) => [c.from, c.to, c.total, c.counts]), [[0, 50, 1, { 5: 1 }], [50, 100, 2, { 1: 2 }]]);
+
+assert.deepEqual(diffLines("a\n\nb", "b\n c "), { removed: ["a"], added: ["c"] });
 
 console.log("shortcuts ok");

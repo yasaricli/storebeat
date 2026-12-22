@@ -6,9 +6,11 @@ import { ChevronRight, GitCompareArrows } from "lucide-react";
 // Components
 import AddAppDialog from "@/components/AddAppDialog";
 import Board from "@/components/Board";
+import Keywords from "@/components/Keywords";
 import Pulse from "@/components/Pulse";
 import Reviews from "@/components/Reviews";
 import StorePanel from "@/components/StorePanel";
+import Topics from "@/components/Topics";
 import Versions from "@/components/Versions";
 
 // Partials
@@ -125,6 +127,10 @@ const Home = () => {
           { id: "overview", kind: "pulse", title: t.home.overview, wide: true, content: (settings) => <Overview stores={stores} reviews={reviews} settings={settings} /> },
           ...apps.map((app) => ({ id: `app:${app.id}`, kind: "app", title: identityOf(app).name, content: (settings) => <AppCard app={app} settings={settings} /> })),
           ...apps.map((app) => ({ id: `versions:${app.id}`, kind: "versions", title: [t.versions.title, nameOf(app)].filter(Boolean).join(", "), content: (settings) => <Versions app={app} name={nameOf(app)} settings={settings} /> })),
+          { id: "topics", kind: "topics", title: t.topics.title, content: (settings) => <Topics reviews={reviews} names={stores.map((s) => s.name)} settings={settings} /> },
+          ...apps
+            .filter((app) => app.keywords?.length)
+            .map((app) => ({ id: `keywords:${app.id}`, kind: "keywords", title: [t.keywords.title, nameOf(app)].filter(Boolean).join(", "), wide: true, content: (settings) => <Keywords app={app} name={nameOf(app)} settings={settings} /> })),
           ...(all.length > apps.length ? [competitors] : []),
           { id: "reviews", kind: "reviews", title: t.reviews.title, full: true, content: (settings) => <Reviews reviews={reviews} showApp={apps.length > 1} settings={settings} /> },
         ]}

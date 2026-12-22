@@ -117,6 +117,8 @@ const en = {
   },
 
   reviews: {
+    download: "Download as CSV",
+    columns: ["Date", "Store", "App", "Version", "Stars", "Title", "Review", "Author", "Reply", "Category", "Note"],
     search: "Search reviews",
     tabAll: "All",
     tabNone: "No category",
@@ -174,9 +176,40 @@ const en = {
     removeAction: "Remove app",
   },
 
+  keywords: {
+    title: "Search ranking",
+    hint: "Your place when people search for these words in the store of your link's country. Checked once a day.",
+    keyword: "Keyword",
+    placeholder: "Add a keyword",
+    add: "Add",
+    busy: "Searching…",
+    trend: "Trend",
+    rivals: "Competitors",
+    freeChart: (category) => `${category}, free apps`,
+    paidChart: (category) => `${category}, paid apps`,
+    beyond: (depth) => `Not in the first ${depth}, further down can't be seen`,
+    moved: (places) => (places > 0 ? `up ${places}` : `down ${-places}`),
+    removeTitle: (term) => `Stop tracking “${term}”?`,
+    removeText: "The saved places of this keyword are deleted. This can't be undone.",
+    removeLabel: (term) => `Remove ${term}`,
+  },
+
+  topics: {
+    title: "What bad reviews mention",
+    hint: (days, count) => `The words most 1 and 2 star reviews of the last ${days} days share, out of ${count}. Click one to read them.`,
+    empty: "No word comes up twice.",
+  },
+
+  countries: {
+    title: "Rating by country",
+    hint: "The App Store counts each country on its own. Google Play isn't included.",
+  },
+
   history: {
     title: "History",
-    hint: "A line is added whenever a version, rating or rating count changes.",
+    hint: "A line is added whenever a version, a rating or the store page changes.",
+    renamed: (from) => `Name changed, was “${from}”`,
+    listing: { name: "Name changed", description: "Description changed", screenshots: "New screenshots" },
     date: "Date",
     version: "Version",
     rating: "Rating",
@@ -201,6 +234,11 @@ const en = {
     already_tracked: "This app is already tracked.",
     tracked_twice: "These links are already tracked as two separate apps.",
     other_link: "This app already has a different link for that store.",
+    invalid_keyword: "Type a keyword of up to 60 characters.",
+    keyword_exists: "This keyword is already tracked.",
+    too_many_keywords: "20 keywords per app is the limit.",
+    search_failed: "The stores didn't answer the search, try again.",
+    keyword_not_found: "This keyword isn't tracked anymore.",
     invalid_mark: "That category or note can't be saved.",
     review_not_found: "This review isn't saved here anymore.",
     app_not_found: "This app isn't tracked anymore.",

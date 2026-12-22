@@ -57,6 +57,21 @@ const useAppsStore = create((set, get) => ({
     }
   },
 
+  // throws so the box can show what's wrong
+  addKeyword: async (id, term) => {
+    const keywords = await request(`/api/apps/${id}/keywords`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ term }) });
+    set({ apps: get().apps.map((app) => (app.id === id ? { ...app, keywords } : app)) });
+  },
+
+  removeKeyword: async (id, term) => {
+    try {
+      const keywords = await request(`/api/apps/${id}/keywords`, { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ term }) });
+      set({ apps: get().apps.map((app) => (app.id === id ? { ...app, keywords } : app)), error: "" });
+    } catch (err) {
+      set({ error: err.message || "unknown" });
+    }
+  },
+
   remove: async (id) => {
     try {
       await request(`/api/apps/${id}`, { method: "DELETE" });

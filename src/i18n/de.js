@@ -117,6 +117,8 @@ const de = {
   },
 
   reviews: {
+    download: "Als CSV herunterladen",
+    columns: ["Datum", "Store", "App", "Version", "Sterne", "Titel", "Rezension", "Autor", "Antwort", "Kategorie", "Notiz"],
     search: "Rezensionen durchsuchen",
     tabAll: "Alle",
     tabNone: "Ohne Kategorie",
@@ -174,9 +176,40 @@ const de = {
     removeAction: "App entfernen",
   },
 
+  keywords: {
+    title: "Platz in der Suche",
+    hint: "Dein Platz, wenn jemand im Store des Landes aus deinem Link nach diesen Wörtern sucht. Einmal am Tag geprüft.",
+    keyword: "Suchwort",
+    placeholder: "Suchwort hinzufügen",
+    add: "Hinzufügen",
+    busy: "Wird gesucht…",
+    trend: "Verlauf",
+    rivals: "Mitbewerber",
+    freeChart: (category) => `${category}, kostenlose Apps`,
+    paidChart: (category) => `${category}, bezahlte Apps`,
+    beyond: (depth) => `Nicht unter den ersten ${depth}, weiter unten ist nichts sichtbar`,
+    moved: (places) => n(Math.abs(places), "1 Platz", `${Math.abs(places)} Plätze`) + (places > 0 ? " nach oben" : " nach unten"),
+    removeTitle: (term) => `„${term}“ nicht mehr verfolgen?`,
+    removeText: "Die gespeicherten Plätze dieses Suchworts werden gelöscht. Das lässt sich nicht rückgängig machen.",
+    removeLabel: (term) => `${term} entfernen`,
+  },
+
+  topics: {
+    title: "Worum es in schlechten Rezensionen geht",
+    hint: (days, count) => `Häufigste Wörter in ${count} Rezensionen mit 1 und 2 Sternen aus den letzten ${days} Tagen. Klick eins an, um sie zu lesen.`,
+    empty: "Kein Wort kommt mehrfach vor.",
+  },
+
+  countries: {
+    title: "Bewertung nach Land",
+    hint: "Der App Store zählt jedes Land für sich. Google Play ist nicht dabei.",
+  },
+
   history: {
     title: "Verlauf",
-    hint: "Eine Zeile kommt dazu, sobald sich Version, Bewertung oder Anzahl der Bewertungen ändert.",
+    hint: "Eine Zeile kommt dazu, sobald sich Version, Bewertung oder Store-Seite ändert.",
+    renamed: (from) => `Name geändert, vorher „${from}“`,
+    listing: { name: "Name geändert", description: "Beschreibung geändert", screenshots: "Neue Screenshots" },
     date: "Datum",
     version: "Version",
     rating: "Bewertung",
@@ -200,6 +233,11 @@ const de = {
     already_tracked: "Diese App wird bereits verfolgt.",
     tracked_twice: "Diese Links werden bereits als zwei getrennte Apps verfolgt.",
     other_link: "Diese App hat für diesen Store schon einen anderen Link.",
+    invalid_keyword: "Gib ein Suchwort mit höchstens 60 Zeichen ein.",
+    keyword_exists: "Dieses Suchwort wird bereits verfolgt.",
+    too_many_keywords: "Mehr als 20 Suchwörter pro App gehen nicht.",
+    search_failed: "Die Stores haben nicht auf die Suche geantwortet, versuch es noch einmal.",
+    keyword_not_found: "Dieses Suchwort wird nicht mehr verfolgt.",
     invalid_mark: "Kategorie oder Notiz konnte nicht gespeichert werden.",
     review_not_found: "Diese Rezension ist hier nicht mehr gespeichert.",
     app_not_found: "Diese App wird nicht mehr verfolgt.",

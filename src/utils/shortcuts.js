@@ -44,6 +44,7 @@ export function changesOf(store, days, now = Date.now()) {
     released: store.updatedAt > since,
     newReviews: store.reviews.filter((r) => r.date > since).length,
     ratingsAdded: store.ratings - base.ratings,
+    listing: (store.changes ?? []).filter((c) => c.date > since).map((c) => c.field),
     scoreFrom: round(base.score),
     scoreTo: round(store.score),
   };
@@ -60,4 +61,11 @@ export function columnsOf(reviews, start, end, count) {
     column.counts[r.score] = (column.counts[r.score] ?? 0) + 1;
   }
   return columns;
+}
+
+// the lines only one of two texts has
+export function diffLines(from, to) {
+  const lines = (text) => (text ?? "").split("\n").map((line) => line.trim()).filter(Boolean);
+  const [before, after] = [lines(from), lines(to)];
+  return { removed: before.filter((line) => !after.includes(line)), added: after.filter((line) => !before.includes(line)) };
 }

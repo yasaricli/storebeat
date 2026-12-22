@@ -115,6 +115,8 @@ const tr = {
   },
 
   reviews: {
+    download: "CSV olarak indir",
+    columns: ["Tarih", "Mağaza", "Uygulama", "Sürüm", "Yıldız", "Başlık", "Yorum", "Yazan", "Cevap", "Kategori", "Not"],
     search: "Yorumlarda ara",
     tabAll: "Hepsi",
     tabNone: "Kategorisiz",
@@ -172,9 +174,40 @@ const tr = {
     removeAction: "Uygulamayı kaldır",
   },
 
+  keywords: {
+    title: "Arama sıralaması",
+    hint: "Linkindeki ülkenin mağazasında bu kelimeler arandığında kaçıncı sıradasın. Günde bir kez bakılır.",
+    keyword: "Kelime",
+    placeholder: "Kelime ekle",
+    add: "Ekle",
+    busy: "Aranıyor…",
+    trend: "Gidişat",
+    rivals: "Rakipler",
+    freeChart: (category) => `${category}, ücretsizler`,
+    paidChart: (category) => `${category}, ücretliler`,
+    beyond: (depth) => `İlk ${depth} içinde değil, daha aşağısı görülemiyor`,
+    moved: (places) => (places > 0 ? `${places} sıra yükseldi` : `${-places} sıra düştü`),
+    removeTitle: (term) => `“${term}” takibi bırakılsın mı?`,
+    removeText: "Bu kelimenin kayıtlı sıraları silinir. Bu işlem geri alınamaz.",
+    removeLabel: (term) => `Kaldır: ${term}`,
+  },
+
+  topics: {
+    title: "Düşük puanlar ne diyor",
+    hint: (days, count) => `Son ${days} günün 1 ve 2 yıldızlı ${count} yorumunda en çok geçen kelimeler. Okumak için birine tıkla.`,
+    empty: "Birden fazla yorumda geçen kelime yok.",
+  },
+
+  countries: {
+    title: "Ülkelere göre puan",
+    hint: "App Store her ülkeyi ayrı sayar. Google Play dahil değil.",
+  },
+
   history: {
     title: "Geçmiş",
-    hint: "Sürüm, puan veya puanlama sayısı değiştikçe yeni bir satır eklenir.",
+    hint: "Sürüm, puan veya mağaza sayfası değiştikçe yeni bir satır eklenir.",
+    renamed: (from) => `Ad değişti, önceki “${from}”`,
+    listing: { name: "Ad değişti", description: "Açıklama değişti", screenshots: "Yeni ekran görüntüleri" },
     date: "Tarih",
     version: "Sürüm",
     rating: "Puan",
@@ -198,6 +231,11 @@ const tr = {
     already_tracked: "Bu uygulama zaten takip ediliyor.",
     tracked_twice: "Bu linkler zaten iki ayrı uygulama olarak takip ediliyor.",
     other_link: "Bu uygulamanın o mağaza için başka bir linki var.",
+    invalid_keyword: "En fazla 60 karakterlik bir kelime yaz.",
+    keyword_exists: "Bu kelime zaten takip ediliyor.",
+    too_many_keywords: "Uygulama başına en fazla 20 kelime eklenebilir.",
+    search_failed: "Mağazalar aramaya cevap vermedi, tekrar dene.",
+    keyword_not_found: "Bu kelime artık takip edilmiyor.",
     invalid_mark: "Bu kategori veya not kaydedilemedi.",
     review_not_found: "Bu yorum artık burada kayıtlı değil.",
     app_not_found: "Bu uygulama artık takip edilmiyor.",

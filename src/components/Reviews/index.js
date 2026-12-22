@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Search, StickyNote, Tag } from "lucide-react";
+import { Download, Search, StickyNote, Tag } from "lucide-react";
 
 // Components
 import Select from "@/components/Select";
@@ -16,6 +16,7 @@ import useLang from "@/hooks/useLang";
 
 // Utils
 import { CATEGORIES } from "@/lib/marks";
+import { toCsv } from "@/utils/csv";
 import { fold, STORE_NAMES } from "@/utils/shortcuts";
 
 // Styles
@@ -61,6 +62,14 @@ const Reviews = ({ reviews, showApp, settings }) => {
   );
   const found = ORDERS[settings.order](matching.filter(tabs.find(({ key }) => key === tab).has));
 
+  // what the filters show, all pages
+  const download = () => {
+    const rows = found.map((r) => [r.date.slice(0, 10), STORE_NAMES[r.store], r.app, r.version, r.score, r.title, r.text, r.author, r.reply, r.category && t.categories[r.category], r.note]);
+    const url = URL.createObjectURL(new Blob([toCsv([t.reviews.columns, ...rows])], { type: "text/csv" }));
+    Object.assign(document.createElement("a"), { href: url, download: `storebeat-reviews-${new Date().toISOString().slice(0, 10)}.csv` }).click();
+    URL.revokeObjectURL(url);
+  };
+
   return (
     <section className="card">
       <header className={Styles.head}>
@@ -71,6 +80,9 @@ const Reviews = ({ reviews, showApp, settings }) => {
         </label>
         <Select label={t.store} value={store} options={storeOptions} onChange={setStore} active={!!store} />
         <Select label={t.stars} value={score} options={scoreOptions} onChange={setScore} active={!!score} />
+        <button type="button" className={Styles.download} onClick={download} disabled={!found.length} aria-label={t.reviews.download} title={t.reviews.download}>
+          <Download size={17} aria-hidden="true" />
+        </button>
       </header>
 
       <div className={Styles.tabs} role="group" aria-label={t.reviews.category}>

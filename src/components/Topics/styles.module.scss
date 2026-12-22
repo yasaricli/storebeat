@@ -1,0 +1,32 @@
+.hint { margin: 4px 0 12px; color: var(--text-2); font-size: 14px; }
+
+.list {
+  font-size: 14px;
+
+  summary {
+    display: grid;
+    grid-template-columns: minmax(0, 120px) minmax(0, 1fr) 80px;
+    align-items: center;
+    gap: 14px;
+    padding: 7px 0;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker { display: none; }
+    &:hover b { text-decoration: underline; text-underline-offset: 3px; }
+  }
+  b { overflow-wrap: anywhere; }
+  small { color: var(--text-2); font-size: 13px; font-variant-numeric: tabular-nums; text-align: right; }
+
+  blockquote {
+    margin: 6px 0;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: var(--sunken);
+
+    > span { display: flex; align-items: center; gap: 8px; color: var(--text-2); font-size: 13px; }
+    > p { display: -webkit-box; margin-top: 4px; overflow: hidden; overflow-wrap: anywhere; -webkit-line-clamp: 4; -webkit-box-orient: vertical; }
+  }
+}
+
+.track { height: 8px; border-radius: 4px; background: var(--sunken); overflow: hidden; i { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--score-1); } }
