@@ -1,0 +1,9 @@
+services:
+  storebeat:
+    build: .
+    # only reachable from this machine: Storebeat has no login
+    ports: ["127.0.0.1:4300:4300"]
+    # tracked apps, history, categories and notes
+    volumes: ["./data:/app/data"]
+    env_file: [{ path: .env, required: false }]
+    restart: unless-stopped

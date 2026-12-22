@@ -1,0 +1,9 @@
+.git
+.next
+node_modules
+data
+docs
+.env
+AGENTS.md
+CLAUDE.md
+.claude
