@@ -97,6 +97,7 @@ figcaption { min-height: 3.1em; margin-top: 16px; max-width: 62ch; font-size: 17
     <li><button type="button" aria-pressed="false" data-box="1.2 60.1 48.4 39.9" data-text="Rating, version, release dates, size and installs, with iOS and Android next to each other.">Both stores</button></li>
     <li><button type="button" aria-pressed="false" data-box="50.4 60.1 48.4 22.5" data-text="The average for each version, from the reviews written about it.">Version by version</button></li>
     <li><button type="button" aria-pressed="false" data-image="1" data-text="Search them, file them as a bug, a request or praise, and leave yourself a note. Only you see it.">Sort the reviews</button></li>
+    <li><button type="button" aria-pressed="false" data-image="2" data-text="Your place in both stores for the words you pick, what bad reviews keep mentioning, and the rating in each country.">Search ranking</button></li>
   </ul>
 </main>
 
@@ -105,6 +106,7 @@ figcaption { min-height: 3.1em; margin-top: 16px; max-width: 62ch; font-size: 17
     <div class="view">
       <img src="dashboard.png" width="2880" height="1695" alt="Storebeat dashboard with ratings, reviews and versions of two made-up apps">
       <img src="reviews.png" alt="Reviews with categories, search and a note" hidden>
+      <img src="ranking.png" alt="Search ranking, words from bad reviews and ratings by country" hidden>
       <div class="spot"></div>
     </div>
   </div>
@@ -125,14 +127,13 @@ figcaption { min-height: 3.1em; margin-top: 16px; max-width: 62ch; font-size: 17
 <script>
 const $ = (s) => document.querySelector(s);
 const parts = [...document.querySelectorAll(".parts button")];
-const [dashboard, reviews] = document.querySelectorAll(".view img");
+const images = document.querySelectorAll(".view img");
 const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
 
 function show(part) {
   parts.forEach((p) => p.setAttribute("aria-pressed", p === part));
   $("figcaption").textContent = part.dataset.text;
-  dashboard.hidden = "image" in part.dataset;
-  reviews.hidden = !dashboard.hidden;
+  images.forEach((image, i) => (image.hidden = i !== Number(part.dataset.image ?? 0)));
 
   const [x, y, w, h] = (part.dataset.box ?? "0 0 100 100").split(" ").map(Number);
   // the box in the middle with some air, but never past the edge of the picture

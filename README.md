@@ -14,13 +14,19 @@ Ratings, reviews and releases of your apps on the App Store and Google Play, on 
 - **Review pulse**: every written review on a timeline, colored by stars, or as columns
 - **Reviews you can work with**: search, filter, file under a category and add your own notes
 - **Needs attention**: recent low reviews nobody answered
-- **What changed**: new versions, reviews and ratings over the last days
+- **What bad reviews mention**: the words that keep coming back, one click from the reviews behind them
+- **Search ranking**: your place for up to 20 keywords per app and in the category chart, with the trend and where competitors are
+- **What changed**: new versions, reviews and ratings, and edits to the name, description or screenshots
 - **Competitors**: next to your apps, kept out of your totals
+- **Rating by country**: the App Store rating in up to 21 countries
+- **Take it with you**: the reviews you filtered as a CSV file for Excel or Sheets
 - **Your layout**: move the boxes and set each one up, saved in your browser
-- **Messages**: new low reviews and new versions to Telegram or Slack (optional)
+- **Messages**: new low reviews, new versions, big moves in search and what competitors change, to Telegram or Slack (optional)
 - English, Turkish and German, light and dark
 
 ![Reviews with categories and a note](docs/reviews.png)
+
+![Search ranking, words from bad reviews and ratings by country](docs/ranking.png)
 
 ## Run it with Docker
 
@@ -63,6 +69,12 @@ Here the data is in the `data` folder next to the file. Update with `docker comp
 
 > [!WARNING]
 > Storebeat has no login, so these commands only open it to your own computer. Put it behind something with a password before you open it to a network.
+
+## What the stores don't show
+
+- Search places come from the stores' public search: down to 200 on the App Store and 30 on Google Play. They are close to what people see, but the stores personalise results a little.
+- Both stores hand out at most the newest 500 reviews. Storebeat reads those once when you add an app and collects new ones from then on.
+- Downloads per day and revenue are only in your own store accounts, so they are not here.
 
 ## Run it from the code
 
