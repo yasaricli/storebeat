@@ -1,5 +1,8 @@
 services:
   storebeat:
+    image: yasaricli/storebeat
+    container_name: storebeat
+    # for docker compose up --build
     build: .
     # only reachable from this machine: Storebeat has no login
     ports: ["127.0.0.1:4300:4300"]
