@@ -2,6 +2,8 @@
 
 Ratings, reviews and releases of your apps on the App Store and Google Play, on one page. Paste a store link and Storebeat follows the app from then on. No store account or API key needed.
 
+[See what it looks like](https://yasaricli.github.io/storebeat/)
+
 ![Storebeat dashboard with two apps and a competitor](docs/dashboard.png)
 
 <sub>The apps and reviews in the screenshots are made up.</sub>

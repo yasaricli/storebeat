@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storebeat: App Store and Google Play reviews on one page</title>
+<meta name="description" content="Ratings, reviews and releases of your apps on the App Store and Google Play, on one page you run yourself.">
+<meta property="og:title" content="Storebeat">
+<meta property="og:description" content="Ratings, reviews and releases of your apps on the App Store and Google Play, on one page you run yourself.">
+<meta property="og:image" content="https://yasaricli.github.io/storebeat/dashboard.png">
+<meta name="theme-color" content="#f0384f">
+<link rel="icon" href="icon.svg">
+<link rel="preload" href="onest.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: Onest; src: url(onest.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+
+:root { --red: #f0384f; --ink: #190508; --paper: #fff4f2; }
+* { box-sizing: border-box; margin: 0; }
+body {
+  display: grid;
+  grid-template: "about shot" 1fr "run shot" auto / minmax(300px, 25vw) minmax(0, 1fr);
+  gap: 24px clamp(28px, 4vw, 72px);
+  height: 100dvh;
+  min-height: 600px;
+  padding: clamp(24px, 3.2vw, 52px);
+  background: var(--red);
+  color: var(--ink);
+  font: 500 16px/1.45 Onest, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-underline-offset: 3px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--paper); outline-offset: 2px; }
+
+.about { grid-area: about; display: flex; flex-direction: column; min-height: 0; }
+h1 { display: flex; align-items: center; gap: 12px; font-size: clamp(30px, 2.7vw, 46px); font-weight: 750; line-height: 1; letter-spacing: -0.045em; }
+h1 svg { width: 1.15em; }
+.about > p { max-width: 24em; margin-top: 16px; }
+
+.parts { display: flex; flex-direction: column; align-items: flex-start; margin: auto 0; padding: 16px 0; list-style: none; }
+.parts button { margin-left: -12px; padding: clamp(2px, 0.55vh, 6px) 12px; border: 0; border-radius: 8px; background: none; font-size: clamp(18px, min(1.6vw, 3vh), 26px); font-weight: 650; letter-spacing: -0.025em; text-align: left; }
+.parts button:hover { background: rgb(25 5 8 / 0.12); }
+.parts button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+
+.shot { grid-area: shot; align-self: center; min-width: 0; margin: 0; container-type: inline-size; }
+/* as wide as fits, without the picture getting taller than the screen */
+.frame { position: relative; width: min(100%, (100dvh - 190px) * 1.7); min-width: min(100%, 640px); aspect-ratio: 1.7; overflow: hidden; border-radius: 14px; background: #101217; }
+.view { position: absolute; inset: 0; transform-origin: 0 0; transition: transform 0.55s cubic-bezier(0.3, 0, 0.1, 1); }
+.view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.view img[hidden] { display: none; }
+.spot { position: absolute; border-radius: 0.9cqw; box-shadow: 0 0 0 100cqw rgb(10 11 15 / 0.72); opacity: 0; transition: opacity 0.35s; }
+figcaption { min-height: 3.1em; margin-top: 16px; max-width: 62ch; font-size: 17px; }
+
+.run { grid-area: run; }
+.code { position: relative; padding: 14px 16px; border-radius: 12px; background: var(--ink); color: var(--paper); }
+.code pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 500 13px/1.65 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+.code button { position: absolute; right: 10px; bottom: 10px; padding: 4px 10px; border: 0; border-radius: 7px; background: var(--paper); color: var(--ink); font-size: 13px; font-weight: 600; }
+.run p { margin-top: 12px; font-size: 15px; }
+
+/* side by side needs room; below that everything stacks and the feature list wraps */
+@media (max-width: 899px) {
+  body { display: flex; flex-direction: column; gap: 18px; height: auto; min-height: 100dvh; padding: 22px 20px; }
+  .about { display: contents; }
+  .about > p { margin: 0; }
+  .parts { order: 2; flex-flow: row wrap; gap: 2px 4px; margin: 0 0 0 0; padding: 0; }
+  .parts button { margin: 0; padding: 5px 10px; font-size: 16px; }
+  .parts li:first-child button { margin-left: 0; }
+  .shot { order: 1; align-self: stretch; }
+  .frame { width: 100%; min-width: 0; }
+  figcaption { min-height: 4.5em; margin-top: 12px; font-size: 16px; }
+  .run { order: 3; margin-top: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .view, .spot { transition: none; } }
+</style>
+</head>
+<body>
+<main class="about">
+  <h1>
+    <svg viewBox="3 3 26 26" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h5l3-9 5 16 3-7h6"/></svg>
+    Storebeat
+  </h1>
+  <p>Your apps on the App Store and Google Play, on one page you run yourself. Paste a store link, that's the setup.</p>
+  <ul class="parts" aria-label="Parts of the dashboard">
+    <li><button type="button" aria-pressed="true" data-text="Everything about your apps from both stores. Move the boxes around and set each one up. The apps in the picture are made up.">The whole page</button></li>
+    <li><button type="button" aria-pressed="false" data-box="1.2 6.4 23.8 52.3" data-text="Recent low reviews that nobody answered yet. Switch it to your best reviews when you need a better morning.">Needs attention</button></li>
+    <li><button type="button" aria-pressed="false" data-box="25.8 6.4 23.8 52.3" data-text="New versions, new reviews and how the rating moved, over one day or up to ninety.">What changed</button></li>
+    <li><button type="button" aria-pressed="false" data-box="50.4 6.4 48.4 52.3" data-text="Every written review is one beat: up for four and five stars, down for one and two. A bad release is hard to miss.">Review pulse</button></li>
+    <li><button type="button" aria-pressed="false" data-box="1.2 60.1 48.4 39.9" data-text="Rating, version, release dates, size and installs, with iOS and Android next to each other.">Both stores</button></li>
+    <li><button type="button" aria-pressed="false" data-box="50.4 60.1 48.4 22.5" data-text="The average for each version, from the reviews written about it.">Version by version</button></li>
+    <li><button type="button" aria-pressed="false" data-image="1" data-text="Search them, file them as a bug, a request or praise, and leave yourself a note. Only you see it.">Sort the reviews</button></li>
+  </ul>
+</main>
+
+<figure class="shot">
+  <div class="frame">
+    <div class="view">
+      <img src="dashboard.png" width="2880" height="1695" alt="Storebeat dashboard with ratings, reviews and versions of two made-up apps">
+      <img src="reviews.png" alt="Reviews with categories, search and a note" hidden>
+      <div class="spot"></div>
+    </div>
+  </div>
+  <figcaption aria-live="polite"></figcaption>
+</figure>
+
+<section class="run" aria-label="Run it">
+  <div class="code">
+    <pre>git clone https://github.com/yasaricli/storebeat.git
+cd storebeat
+docker compose up -d</pre>
+    <button type="button">Copy</button>
+  </div>
+  <p>Then open localhost:4300. No account, no API key. <a href="https://github.com/yasaricli/storebeat">Code and docs on GitHub</a></p>
+</section>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const parts = [...document.querySelectorAll(".parts button")];
+const [dashboard, reviews] = document.querySelectorAll(".view img");
+const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
+
+function show(part) {
+  parts.forEach((p) => p.setAttribute("aria-pressed", p === part));
+  $("figcaption").textContent = part.dataset.text;
+  dashboard.hidden = "image" in part.dataset;
+  reviews.hidden = !dashboard.hidden;
+
+  const [x, y, w, h] = (part.dataset.box ?? "0 0 100 100").split(" ").map(Number);
+  // the box in the middle with some air, but never past the edge of the picture
+  const zoom = part.dataset.box ? Math.min(92 / w, 92 / h) : 1;
+  const left = clamp(50 - (x + w / 2) * zoom, 100 - 100 * zoom, 0);
+  const top = clamp(50 - (y + h / 2) * zoom, 100 - 100 * zoom, 0);
+  $(".view").style.transform = `translate(${left}%, ${top}%) scale(${zoom})`;
+  if (part.dataset.box) Object.assign($(".spot").style, { left: `${x}%`, top: `${y}%`, width: `${w}%`, height: `${h}%` });
+  $(".spot").style.opacity = part.dataset.box ? 1 : 0;
+}
+parts.forEach((p) => p.addEventListener("click", () => show(p)));
+show(parts[0]);
+
+$(".code button").addEventListener("click", async (e) => {
+  const button = e.currentTarget;
+  try {
+    await navigator.clipboard.writeText($(".code pre").textContent);
+    button.textContent = "Copied";
+  } catch {
+    getSelection().selectAllChildren($(".code pre"));
+    button.textContent = "Selected";
+  }
+  setTimeout(() => (button.textContent = "Copy"), 1600);
+});
+</script>
+</body>
+</html>
