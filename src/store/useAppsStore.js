@@ -1,0 +1,72 @@
+import { create } from "zustand";
+
+// errors carry the server's code, shown with errorText from useLang
+const request = async (url, options) => {
+  const res = await fetch(url, options);
+  const body = res.status === 204 ? null : await res.json().catch(() => null);
+  if (!res.ok) throw new Error(body?.error);
+  return body;
+};
+
+// Tracked apps as the server last sent them.
+const useAppsStore = create((set, get) => ({
+  apps: [],
+  loaded: false,
+  refreshing: false,
+  error: "",
+
+  load: async () => {
+    try {
+      set({ apps: await request("/api/apps"), loaded: true, error: "" });
+    } catch (err) {
+      set({ error: err.message });
+    }
+  },
+
+  // reads the stores again right now
+  refresh: async () => {
+    set({ refreshing: true });
+    try {
+      set({ apps: await request("/api/refresh", { method: "POST" }), error: "" });
+    } catch (err) {
+      set({ error: err.message });
+    } finally {
+      set({ refreshing: false });
+    }
+  },
+
+  // links: { ios, android, competitor }; throws so the dialog can show what's wrong
+  add: async (links) => {
+    await request("/api/apps", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(links) });
+    await get().load();
+  },
+
+  // change: { category } or { note }; review: one from reviewsOf
+  mark: async ({ appId, store, id }, change) => {
+    try {
+      const saved = await request(`/api/apps/${appId}/reviews`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ store, id, ...change }) });
+      const write = (app) => {
+        const reviews = app.stores[store].reviews.map((r) => (r.id === id ? { ...r, ...saved } : r));
+        return { ...app, stores: { ...app.stores, [store]: { ...app.stores[store], reviews } } };
+      };
+      set({ apps: get().apps.map((app) => (app.id === appId ? write(app) : app)), error: "" });
+      return true;
+    } catch (err) {
+      set({ error: err.message || "unknown" });
+      return false;
+    }
+  },
+
+  remove: async (id) => {
+    try {
+      await request(`/api/apps/${id}`, { method: "DELETE" });
+      set({ apps: get().apps.filter((app) => app.id !== id), error: "" });
+      return true;
+    } catch (err) {
+      set({ error: err.message });
+      return false;
+    }
+  },
+}));
+
+export default useAppsStore;

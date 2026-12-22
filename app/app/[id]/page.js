@@ -1,0 +1,115 @@
+"use client";
+
+import Link from "next/link";
+import { useParams, useRouter } from "next/navigation";
+import { ArrowLeft, Trash2 } from "lucide-react";
+
+// Components
+import Board from "@/components/Board";
+import ConfirmDialog from "@/components/ConfirmDialog";
+import Pulse from "@/components/Pulse";
+import Reviews from "@/components/Reviews";
+import StoreIcon from "@/components/StoreIcon";
+import StorePanel from "@/components/StorePanel";
+import Versions from "@/components/Versions";
+
+// Partials
+import History from "./partials/History";
+
+// Hooks
+import useLang from "@/hooks/useLang";
+
+// Store
+import useAppsStore from "@/store/useAppsStore";
+
+// Utils
+import { identityOf, reviewsOf, STORE_NAMES, storesOf } from "@/utils/shortcuts";
+
+// Styles
+import Styles from "./styles.module.scss";
+
+const AppPage = () => {
+  const { t } = useLang();
+  const { id } = useParams();
+  const router = useRouter();
+  const app = useAppsStore((state) => state.apps.find((a) => a.id === id));
+  const remove = useAppsStore((state) => state.remove);
+
+  if (!app) {
+    return (
+      <main className={Styles.missing}>
+        <p>{t.app.missing}</p>
+        <Link href="/" className="btn">
+          {t.app.backButton}
+        </Link>
+      </main>
+    );
+  }
+
+  const stores = storesOf(app);
+  const { name, icon, developer } = identityOf(app);
+  const reviews = reviewsOf([app]);
+
+  const onRemove = async () => {
+    if (await remove(id)) router.push("/");
+  };
+
+  return (
+    <main>
+      <Link href="/" className={Styles.back}>
+        <ArrowLeft size={16} aria-hidden="true" /> {t.app.back}
+      </Link>
+      <header className={Styles.head}>
+        <img src={icon} alt="" width={80} height={80} />
+        <div>
+          <h1>{name}</h1>
+          <p>{developer}</p>
+        </div>
+        {stores.map((store) => (
+          <a key={store.key} href={store.url} target="_blank" rel="noreferrer" className="btn">
+            <span aria-hidden="true">
+              <StoreIcon store={store.key} />
+            </span>
+            {STORE_NAMES[store.key]}
+          </a>
+        ))}
+        <ConfirmDialog title={t.app.removeTitle} text={t.app.removeText(name)} action={t.app.removeAction} onConfirm={onRemove}>
+          <Trash2 size={16} aria-hidden="true" /> {t.app.remove}
+        </ConfirmDialog>
+      </header>
+
+      <Board
+        page="app"
+        boxes={[
+          ...stores.map((store) => ({
+            id: store.key,
+            kind: "store",
+            title: STORE_NAMES[store.key],
+            content: (settings) => (
+              <div className={`card ${Styles.store}`}>
+                <StorePanel store={store} full={settings.detail === "full"} />
+              </div>
+            ),
+          })),
+          {
+            id: "pulse",
+            kind: "pulse",
+            title: t.pulse.title,
+            wide: true,
+            content: (settings) => (
+              <section className={`card ${Styles.pulse}`}>
+                <h2>{t.pulse.title}</h2>
+                <Pulse reviews={reviews} settings={settings} />
+              </section>
+            ),
+          },
+          { id: "versions", kind: "versions", title: t.versions.title, content: (settings) => <Versions app={app} settings={settings} /> },
+          { id: "history", kind: "history", title: t.history.title, content: (settings) => <History stores={stores} settings={settings} /> },
+          { id: "reviews", kind: "reviews", title: t.reviews.title, full: true, content: (settings) => <Reviews reviews={reviews} settings={settings} /> },
+        ]}
+      />
+    </main>
+  );
+};
+
+export default AppPage;

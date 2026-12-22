@@ -1,0 +1,43 @@
+.button {
+  position: absolute;
+  z-index: 1;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--text-2);
+
+  &:hover, &:has(+ :popover-open) { background: var(--sunken); color: var(--text); }
+  // something here isn't the default
+  &[data-changed]::after { content: ""; position: absolute; top: 6px; right: 6px; width: 7px; height: 7px; border-radius: 50%; background: var(--ios); }
+}
+
+.panel {
+  width: 300px;
+  max-width: calc(100vw - 32px);
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+  color: var(--text);
+  box-shadow: 0 16px 40px rgba(10, 12, 18, 0.28);
+
+  // under its button; browsers without this show it in the middle of the screen
+  @supports (position-area: block-end) {
+    inset: auto;
+    margin: 6px 0;
+    position-area: block-end span-inline-start;
+    position-try-fallbacks: flip-block;
+  }
+
+  h3 { margin-bottom: 12px; font-size: 15px; }
+}
+
+.field { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; > span:first-child { color: var(--text-2); font-size: 14px; } }
+
+.reset { display: inline-flex; align-items: center; gap: 7px; margin-top: 14px; padding: 4px 0; border: 0; background: none; color: var(--text-2); font-size: 14px; &:hover { color: var(--text); } }

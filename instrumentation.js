@@ -1,0 +1,10 @@
+const HOUR = 60 * 60 * 1000;
+
+// Reads the stores every hour while the server runs, so history builds up even when nobody has the page open
+export async function register() {
+  if (process.env.NEXT_RUNTIME !== "nodejs") return;
+  const { refreshAll } = await import("./lib/apps.js");
+  const run = () => refreshAll().catch((err) => console.error("refresh failed:", err));
+  run();
+  setInterval(run, HOUR);
+}

@@ -1,0 +1,61 @@
+// Rows always fill the screen: the boxes in a row share what is left, whatever order they are in
+.board {
+  --columns: 1;
+  // a hair less than its share, so rounding doesn't push the last box to the next row
+  --one: calc((100% - (var(--columns) - 1) * 16px) / var(--columns) - 0.1px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+
+  @media (min-width: 860px) { --columns: 2; }
+  @media (min-width: 1320px) { --columns: 3; }
+  @media (min-width: 1900px) { --columns: 4; }
+}
+
+.box {
+  flex: 1 1 var(--one);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-radius: var(--radius);
+
+  @media (min-width: 860px) { &[data-wide] { flex: 2 1 calc(2 * var(--one) + 16px); } }
+  &[data-full] { flex-basis: 100%; }
+
+  &[data-editing] { outline: 1px dashed var(--axis); outline-offset: 3px; cursor: grab; }
+  &[data-dragged] { opacity: 0.4; }
+  &[data-over] { outline: 2px solid var(--ios); }
+}
+
+// every box in a row is as tall as the tallest
+.content { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; }
+
+.box[data-editing] .content { opacity: 0.6; }
+
+.handle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 8px 8px 12px;
+
+  svg { flex: none; color: var(--text-2); }
+  b { flex: 1; min-width: 0; overflow: hidden; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+}
+
+.bar {
+  position: sticky;
+  z-index: 3;
+  top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding: 12px 12px 12px 20px;
+  border: 1px solid var(--axis);
+  border-radius: 16px;
+  background: var(--card);
+
+  p { flex: 1; min-width: 220px; color: var(--text-2); font-size: 14px; }
+}

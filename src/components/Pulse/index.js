@@ -1,0 +1,49 @@
+"use client";
+
+// Partials
+import Beats from "./partials/Beats";
+import Columns from "./partials/Columns";
+
+// Hooks
+import useLang from "@/hooks/useLang";
+
+// Utils
+import { DAY } from "@/utils/shortcuts";
+
+// Styles
+import Styles from "./styles.module.scss";
+
+// Written reviews over time, colored by stars. settings: { chart, period, store }
+const Pulse = ({ reviews, settings: { chart, period, store } }) => {
+  const { t, fmtDate } = useLang();
+  const now = Date.now();
+  const since = period === "all" ? 0 : now - period * DAY;
+  const shown = reviews.filter((r) => (store === "all" || r.store === store) && new Date(r.date) >= since);
+  if (!shown.length) return <p className={Styles.empty}>{reviews.length ? t.reviews.noMatch : t.pulse.empty}</p>;
+
+  // the chosen period, or from the oldest review to today, but at least a week
+  const start = since || Math.min(...shown.map((r) => new Date(r.date).getTime()), now - 7 * DAY);
+  const Chart = chart === "columns" ? Columns : Beats;
+
+  return (
+    <figure className={Styles.pulse}>
+      <ul className={Styles.legend}>
+        {[5, 4, 3, 2, 1].map((score) => (
+          <li key={score} data-score={score}>
+            {score} ★ <b>{shown.filter((r) => r.score === score).length}</b>
+          </li>
+        ))}
+      </ul>
+
+      <Chart reviews={shown} start={start} now={now} />
+
+      <div className={Styles.dates} aria-hidden="true">
+        <span>{fmtDate(start)}</span>
+        <span>{fmtDate((start + now) / 2)}</span>
+        <span>{t.pulse.today}</span>
+      </div>
+    </figure>
+  );
+};
+
+export default Pulse;

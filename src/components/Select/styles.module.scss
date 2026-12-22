@@ -1,0 +1,79 @@
+.wrap { position: relative; display: inline-flex; }
+
+.select {
+  appearance: none;
+  height: 38px;
+  padding: 0 38px 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--sunken);
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: border-color 0.15s;
+
+  &:hover, &:open { border-color: var(--axis); }
+  // a filter is on
+  &[data-set] { border-color: var(--text-2); }
+
+  button { display: flex; align-items: center; gap: 8px; }
+}
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  right: 13px;
+  margin-top: -8px;
+  color: var(--text-2);
+  pointer-events: none;
+  transition: rotate 0.15s;
+
+  .select:open + & { rotate: 180deg; }
+}
+
+.check { margin-left: auto; visibility: hidden; }
+
+@supports (appearance: base-select) {
+  .select, .select::picker(select) { appearance: base-select; }
+
+  .select {
+    display: inline-flex;
+    align-items: center;
+
+    &::picker-icon { display: none; }
+
+    &::picker(select) {
+      min-width: max(anchor-size(width), 180px);
+      margin-block: 6px;
+      padding: 6px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--card);
+      color: var(--text);
+      box-shadow: 0 16px 40px rgba(10, 12, 18, 0.28);
+      // below and right-aligned; above only when there is no room
+      position-area: block-end span-inline-start;
+      position-try-order: normal;
+      position-try-fallbacks: flip-block;
+    }
+
+    option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 38px;
+      padding: 0 10px;
+      border-radius: 9px;
+      font-weight: 500;
+      outline: none;
+
+      &::checkmark { display: none; }
+      &:hover, &:focus-visible { background: var(--sunken); }
+      &:checked { font-weight: 600; }
+      &:checked .check { visibility: visible; }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) { .select, .arrow { transition: none; } }

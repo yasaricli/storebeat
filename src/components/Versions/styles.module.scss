@@ -1,0 +1,17 @@
+.hint { margin: 4px 0 16px; color: var(--text-2); font-size: 14px; }
+
+.list {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  gap: 12px 14px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+
+  li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; }
+  li[data-few] { opacity: 0.55; }
+  small { color: var(--text-2); font-size: 13px; text-align: right; }
+}
+
+.version { font-weight: 550; overflow-wrap: anywhere; }
+
+.track { height: 8px; border-radius: 4px; background: var(--sunken); overflow: hidden; i { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--star); } }

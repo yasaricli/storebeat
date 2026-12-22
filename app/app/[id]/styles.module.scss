@@ -1,0 +1,35 @@
+// room for the settings button
+.store header { padding-right: 32px; }
+
+.pulse { display: flex; flex-direction: column; h2 { margin-bottom: 4px; } }
+
+.back { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 14px; color: var(--text-2); font-size: 14px; &:hover { color: var(--text); } }
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+
+  img { margin-right: 6px; border-radius: 18px; }
+  div { flex: 1; min-width: 200px; }
+  a span { display: flex; }
+  h1 { font-size: clamp(24px, 4vw, 34px); letter-spacing: -0.03em; }
+  p { color: var(--text-2); }
+}
+
+.missing { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 18vh 0; }
+
+.hint { margin: 4px 0 12px; color: var(--text-2); font-size: 14px; }
+
+.scroll {
+  max-height: 600px;
+  overflow: auto;
+
+  table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  th { color: var(--text-2); font-weight: 500; text-align: left; }
+  th, td { padding: 10px 16px 10px 0; border-bottom: 1px solid var(--line); }
+  tr:last-child td { border-bottom: 0; }
+  td span { display: inline-flex; align-items: center; gap: 6px; }
+}

@@ -1,0 +1,11 @@
+.stars {
+  // the fill is a share of the width, so never wider than the stars
+  width: fit-content;
+  align-self: flex-start;
+  background: linear-gradient(90deg, var(--star) var(--fill), var(--line) var(--fill));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  line-height: 1.2;
+  white-space: nowrap;
+}
