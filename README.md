@@ -27,42 +27,63 @@ Ratings, reviews and releases of your apps on the App Store and Google Play, on 
 You need [Docker](https://docs.docker.com/get-docker/), nothing else.
 
 ```bash
-git clone https://github.com/yasaricli/storebeat.git
-cd storebeat
-docker compose up -d
+docker run -d --name storebeat --restart unless-stopped \
+  -p 127.0.0.1:4300:4300 -v storebeat:/app/data \
+  yasaricli/storebeat
 ```
 
-Open <http://localhost:4300> and paste your first store link.
+Open <http://localhost:4300> and paste your first store link. The [image](https://hub.docker.com/r/yasaricli/storebeat) runs on Intel, AMD and ARM, so also on a Raspberry Pi or a Mac.
 
 | | |
 |---|---|
-| Update | `git pull && docker compose up -d --build` |
-| Logs | `docker compose logs -f` |
-| Stop | `docker compose down` |
+| Logs | `docker logs -f storebeat` |
+| Stop | `docker stop storebeat` |
+| Start again | `docker start storebeat` |
+| Update | `docker pull yasaricli/storebeat && docker rm -f storebeat`, then the `docker run` from above |
+| Back up | `docker cp storebeat:/app/data ./storebeat-backup` |
 
-Your data is in the `data` folder and stays there when you stop or update. Copy that folder to make a backup.
+Your apps, notes and history are in the `storebeat` volume and stay there when you stop, update or remove the container.
+
+### With Docker Compose
+
+Save this as `compose.yaml` and run `docker compose up -d`:
+
+```yaml
+services:
+  storebeat:
+    image: yasaricli/storebeat
+    container_name: storebeat
+    ports: ["127.0.0.1:4300:4300"]
+    volumes: ["./data:/app/data"]
+    env_file: [{ path: .env, required: false }]
+    restart: unless-stopped
+```
+
+Here the data is in the `data` folder next to the file. Update with `docker compose pull && docker compose up -d`.
 
 > [!WARNING]
-> Storebeat has no login, so Docker only opens it to your own computer. Put it behind something with a password before you open it to a network.
+> Storebeat has no login, so these commands only open it to your own computer. Put it behind something with a password before you open it to a network.
 
-## Run it without Docker
+## Run it from the code
 
 You need Node.js 22 or newer.
 
 ```bash
+git clone https://github.com/yasaricli/storebeat.git
+cd storebeat
 npm install
 npm run build
 npm start
 ```
 
-For development use `npm run dev`; `npm test` runs the tests.
+For development use `npm run dev`; `npm test` runs the tests and `docker compose up -d --build` builds the image from your copy.
 
 ## Messages to Telegram or Slack
 
-Copy `.env.example` to `.env`, fill in Telegram, Slack or both, then start Storebeat again with `docker compose up -d`. To send a test message:
+Copy [`.env.example`](.env.example) to `.env` and fill in Telegram, Slack or both. With `docker run`, add `--env-file .env` before the image name; Compose finds the file by itself. To send a test message:
 
 ```bash
-docker compose exec storebeat node -e "import('./lib/notify.js').then((n) => n.notify('Storebeat is connected'))"
+docker exec storebeat node -e "import('./lib/notify.js').then((n) => n.notify('Storebeat is connected'))"
 ```
 
 ## Good to know
