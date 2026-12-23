@@ -22,7 +22,7 @@ Ratings, reviews and releases of your apps on the App Store and Google Play, on 
 - **Take it with you**: the reviews you filtered as a CSV file for Excel or Sheets
 - **Your layout**: move the boxes and set each one up, saved in your browser
 - **Messages**: new low reviews, new versions, big moves in search and what competitors change, to Telegram or Slack (optional)
-- English, Turkish and German, light and dark
+- English, Turkish and German; light, dark or the system's theme
 
 ![Reviews with categories and a note](docs/reviews.png)
 

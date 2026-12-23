@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
-import { LayoutDashboard, RefreshCw } from "lucide-react";
+import { LayoutDashboard, Monitor, Moon, RefreshCw, Sun } from "lucide-react";
 
 // Components
 import AddAppDialog from "@/components/AddAppDialog";
@@ -15,6 +15,7 @@ import useLang from "@/hooks/useLang";
 import useAppsStore from "@/store/useAppsStore";
 import useLangStore from "@/store/useLangStore";
 import useLayoutStore from "@/store/useLayoutStore";
+import useThemeStore from "@/store/useThemeStore";
 
 // Utils
 import { LANG_NAMES } from "@/i18n";
@@ -25,11 +26,20 @@ import Styles from "./styles.module.scss";
 
 const LANG_OPTIONS = Object.entries(LANG_NAMES).map(([value, label]) => ({ value, label, short: value.toUpperCase() }));
 
+// each click goes to the next one
+const THEMES = {
+  system: { Icon: Monitor, next: "light" },
+  light: { Icon: Sun, next: "dark" },
+  dark: { Icon: Moon, next: "system" },
+};
+
 const Shell = ({ children }) => {
   const { apps, loaded, refreshing, error, load, refresh } = useAppsStore();
   const { lang, detect, setLang } = useLangStore();
   const { editing, setEditing, load: loadLayout } = useLayoutStore();
+  const { theme, setTheme } = useThemeStore();
   const { t, errorText, timeAgo } = useLang();
+  const { Icon: ThemeIcon, next: nextTheme } = THEMES[theme];
   const checked = apps.flatMap((app) => storesOf(app).map((s) => s.checkedAt)).sort()[0];
 
   // the server reads the stores every hour; pick that up when coming back to the tab
@@ -39,10 +49,11 @@ const Shell = ({ children }) => {
     return () => window.removeEventListener("focus", load);
   }, [load]);
 
-  // both live in the browser, so they can only be read after the first render
+  // these live in the browser, so they can only be read after the first render
   useEffect(() => {
     loadLayout();
     detect();
+    useThemeStore.persist.rehydrate();
   }, [loadLayout, detect]);
   useEffect(() => {
     if (lang) document.documentElement.lang = lang;
@@ -67,6 +78,9 @@ const Shell = ({ children }) => {
                 </button>
               </>
             )}
+            <button type="button" className={Styles.quiet} onClick={() => setTheme(nextTheme)} aria-label={t.themes[theme]} title={t.themes[theme]}>
+              <ThemeIcon size={17} aria-hidden="true" />
+            </button>
             <span className={Styles.lang}>
               <Select label={t.language} value={lang} options={LANG_OPTIONS} onChange={setLang} />
             </span>

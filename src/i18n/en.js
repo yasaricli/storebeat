@@ -2,6 +2,7 @@ const n = (count, one, many) => (count === 1 ? one : many);
 
 const en = {
   language: "Language",
+  themes: { system: "Theme: system", light: "Theme: light", dark: "Theme: dark" },
   loading: "Loading your apps…",
   justNow: "just now",
   refresh: "Refresh",

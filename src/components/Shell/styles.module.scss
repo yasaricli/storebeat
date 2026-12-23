@@ -35,6 +35,8 @@
 
 @media (max-width: 640px) {
   .shell { padding: 0 16px 48px; }
+  .head { gap: 8px; }
+  .quiet { padding: 0 6px; }
   .quiet span { display: none; }
   .lang { margin-right: 0; }
   // only its plus, so the header stays one row; the text is still there for screen readers

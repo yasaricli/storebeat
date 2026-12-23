@@ -1,5 +1,6 @@
 const tr = {
   language: "Dil",
+  themes: { system: "Tema: sistem", light: "Tema: açık", dark: "Tema: koyu" },
   loading: "Uygulamaların yükleniyor…",
   justNow: "az önce",
   refresh: "Yenile",
