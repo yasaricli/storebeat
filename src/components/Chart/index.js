@@ -37,7 +37,10 @@ const Chart = ({ appId, store }) => {
     return app && (app.competitor ? t.chart.rival : t.competitors.yours);
   };
 
-  useEffect(() => own.current?.scrollIntoView({ block: "center" }), [chart]);
+  useEffect(() => {
+    // in braces: newer browsers return a promise here, which React would take for a clean-up
+    own.current?.scrollIntoView({ block: "center" });
+  }, [chart]);
 
   const open = async () => {
     dialog.current.showModal();
