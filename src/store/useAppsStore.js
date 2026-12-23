@@ -72,6 +72,13 @@ const useAppsStore = create((set, get) => ({
     }
   },
 
+  // the category's top apps, read right now; throws so the dialog can show what's wrong
+  readChart: async (id, store) => {
+    const { points, chart } = await request(`/api/apps/${id}/charts`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ store }) });
+    set({ apps: get().apps.map((app) => (app.id === id ? { ...app, charts: { ...app.charts, [store]: points } } : app)) });
+    return chart;
+  },
+
   remove: async (id) => {
     try {
       await request(`/api/apps/${id}`, { method: "DELETE" });

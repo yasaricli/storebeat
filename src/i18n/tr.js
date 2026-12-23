@@ -193,6 +193,14 @@ const tr = {
     removeLabel: (term) => `Kaldır: ${term}`,
   },
 
+  chart: {
+    title: (category) => `${category} kategorisinin ilkleri`,
+    inCategory: "kategorisinde",
+    open: "Listeyi gör",
+    busy: "Mağaza okunuyor…",
+    rival: "Rakip",
+  },
+
   topics: {
     title: "Düşük puanlar ne diyor",
     hint: (days, count) => `Son ${days} günün 1 ve 2 yıldızlı ${count} yorumunda en çok geçen kelimeler. Okumak için birine tıkla.`,

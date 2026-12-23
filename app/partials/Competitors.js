@@ -1,9 +1,13 @@
 import Link from "next/link";
 
+// Components
+import Rank from "@/components/Rank";
+
 // Hooks
 import useLang from "@/hooks/useLang";
 
 // Utils
+import { CHART_DEPTH } from "@/lib/keywords";
 import { averageOf, identityOf, STORE_NAMES, storesOf } from "@/utils/shortcuts";
 
 // Styles
@@ -17,13 +21,18 @@ const unhappyOf = (stores) => {
 };
 
 const StoreCell = ({ store }) => {
-  const { fmtNumber, fmtScore } = useLang();
+  const { t, fmtNumber, fmtScore } = useLang();
 
   return (
     <td>
       {store ? (
         <>
           <b>{fmtScore(store.score)}</b> <small>{fmtNumber(store.ratings)}</small>
+          {store.chart && (
+            <div className={Styles.place} title={t.chart.title(store.category)}>
+              <Rank points={store.chart} days={7} depth={CHART_DEPTH} /> <small>{t.chart.inCategory}</small>
+            </div>
+          )}
         </>
       ) : (
         "–"
@@ -46,6 +55,7 @@ const Competitors = ({ apps, settings: { sort } }) => {
       const stores = storesOf(app);
       return {
         app,
+        stores: Object.fromEntries(stores.map((s) => [s.key, s])),
         average: averageOf(stores),
         unhappy: unhappyOf(stores),
         ratings: stores.reduce((sum, s) => sum + s.ratings, 0),
@@ -74,7 +84,7 @@ const Competitors = ({ apps, settings: { sort } }) => {
             </tr>
           </thead>
           <tbody>
-            {rows.map(({ app, average, unhappy, updated }) => (
+            {rows.map(({ app, stores, average, unhappy, updated }) => (
               <tr key={app.id} data-own={!app.competitor || undefined}>
                 <td>
                   <Link href={`/app/${app.id}`}>
@@ -85,8 +95,8 @@ const Competitors = ({ apps, settings: { sort } }) => {
                 <td>
                   <b>{fmtScore(average)}</b>
                 </td>
-                <StoreCell store={app.stores.ios} />
-                <StoreCell store={app.stores.android} />
+                <StoreCell store={stores.ios} />
+                <StoreCell store={stores.android} />
                 <td>{unhappy == null ? "–" : fmtPercent(unhappy)}</td>
                 <td>{fmtDate(updated)}</td>
               </tr>

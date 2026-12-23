@@ -86,3 +86,5 @@
   a { display: inline-flex; align-items: center; gap: 10px; font-weight: 550; &:hover { text-decoration: underline; text-underline-offset: 3px; } }
   img { border-radius: 8px; }
 }
+
+.place { display: flex; align-items: center; gap: 6px; }

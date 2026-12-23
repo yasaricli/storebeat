@@ -15,7 +15,8 @@ Ratings, reviews and releases of your apps on the App Store and Google Play, on 
 - **Reviews you can work with**: search, filter, file under a category and add your own notes
 - **Needs attention**: recent low reviews nobody answered
 - **What bad reviews mention**: the words that keep coming back, one click from the reviews behind them
-- **Search ranking**: your place for up to 20 keywords per app and in the category chart, with the trend and where competitors are
+- **Search ranking**: your place for up to 20 keywords per app with the trend and where competitors are
+- **Category ranking**: your place next to the rating on both stores; click it for the top 200 of the category
 - **What changed**: new versions, reviews and ratings, and edits to the name, description or screenshots
 - **Competitors**: next to your apps, kept out of your totals
 - **Rating by country**: the App Store rating in up to 21 countries
@@ -25,6 +26,8 @@ Ratings, reviews and releases of your apps on the App Store and Google Play, on 
 - English, Turkish and German; light, dark or the system's theme
 
 ![Reviews with categories and a note](docs/reviews.png)
+
+![The apps around yours in the category, with their ratings](docs/category.png)
 
 ![Search ranking, words from bad reviews and ratings by country](docs/ranking.png)
 
@@ -73,6 +76,7 @@ Here the data is in the `data` folder next to the file. Update with `docker comp
 ## What the stores don't show
 
 - Search places come from the stores' public search: down to 200 on the App Store and 30 on Google Play. They are close to what people see, but the stores personalise results a little.
+- Category charts end at 200 on both stores. An app further down shows as 200+.
 - Both stores hand out at most the newest 500 reviews. Storebeat reads those once when you add an app and collects new ones from then on.
 - Downloads per day and revenue are only in your own store accounts, so they are not here.
 
@@ -100,9 +104,9 @@ docker exec storebeat node -e "import('./lib/notify.js').then((n) => n.notify('S
 
 ## Good to know
 
-- The stores are read every hour while Storebeat runs. The refresh button reads them right away.
+- The stores are read every hour while Storebeat runs. The refresh button reads them right away. Rankings and ratings by country are read once a day; opening a category list reads that ranking again.
 - Ratings and reviews come from the country in the link, for example `apps.apple.com/de/…` or `…&gl=de`. Without one it is Turkey.
-- History starts on the day you add an app. The first read brings the latest 50 App Store and 100 Google Play reviews.
+- History starts on the day you add an app.
 - Apple doesn't publish developer replies, so replies only show for Google Play.
 - Some of this is read from public store pages and can stop working when the stores change them.
 

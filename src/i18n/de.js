@@ -195,6 +195,14 @@ const de = {
     removeLabel: (term) => `${term} entfernen`,
   },
 
+  chart: {
+    title: (category) => `Top-Apps in ${category}`,
+    inCategory: "in der Kategorie",
+    open: "Liste ansehen",
+    busy: "Store wird gelesen…",
+    rival: "Konkurrent",
+  },
+
   topics: {
     title: "Worum es in schlechten Rezensionen geht",
     hint: (days, count) => `Häufigste Wörter in ${count} Rezensionen mit 1 und 2 Sternen aus den letzten ${days} Tagen. Klick eins an, um sie zu lesen.`,

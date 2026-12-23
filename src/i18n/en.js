@@ -195,6 +195,14 @@ const en = {
     removeLabel: (term) => `Remove ${term}`,
   },
 
+  chart: {
+    title: (category) => `Top apps in ${category}`,
+    inCategory: "in its category",
+    open: "See the list",
+    busy: "Reading the store…",
+    rival: "Competitor",
+  },
+
   topics: {
     title: "What bad reviews mention",
     hint: (days, count) => `The words most 1 and 2 star reviews of the last ${days} days share, out of ${count}. Click one to read them.`,

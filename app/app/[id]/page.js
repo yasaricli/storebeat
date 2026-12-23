@@ -90,7 +90,7 @@ const AppPage = () => {
             title: STORE_NAMES[store.key],
             content: (settings) => (
               <div className={`card ${Styles.store}`}>
-                <StorePanel store={store} full={settings.detail === "full"} />
+                <StorePanel appId={app.id} store={store} full={settings.detail === "full"} />
               </div>
             ),
           })),

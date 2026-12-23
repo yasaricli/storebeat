@@ -9,17 +9,6 @@
   li { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 10px; background: var(--sunken); font-size: 14px; }
 }
 
-.rank {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-
-  b { font-size: 16px; }
-  small { display: inline-flex; align-items: center; color: var(--score-1); font-size: 13px; font-weight: 600; &[data-up] { color: var(--score-5); } }
-}
-
-.none { color: var(--text-2); }
-
 .trend { display: block; polyline { fill: none; stroke: var(--ios); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; &[data-store="android"] { stroke: var(--android); } } }
 
 .scroll {

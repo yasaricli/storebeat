@@ -55,7 +55,7 @@ const AppCard = ({ app, settings }) => {
       </Link>
       <div className={Styles.stores}>
         {stores.map((store) => (
-          <StorePanel key={store.key} store={store} full={settings.detail === "full"} />
+          <StorePanel key={store.key} appId={app.id} store={store} full={settings.detail === "full"} />
         ))}
       </div>
       {differs && (

@@ -7,7 +7,7 @@ import useLang from "@/hooks/useLang";
 import { movementOf } from "@/lib/keywords";
 
 // Styles
-import Styles from "../styles.module.scss";
+import Styles from "./styles.module.scss";
 
 // The latest place and how far it moved in the last days
 const Rank = ({ points, days, depth }) => {

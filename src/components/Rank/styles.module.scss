@@ -1,0 +1,10 @@
+.rank {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  b { font-size: 16px; }
+  small { display: inline-flex; align-items: center; color: var(--score-1); font-size: 13px; font-weight: 600; &[data-up] { color: var(--score-5); } }
+}
+
+.none { color: var(--text-2); }

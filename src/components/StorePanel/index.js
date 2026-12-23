@@ -1,6 +1,7 @@
 import { ExternalLink } from "lucide-react";
 
 // Components
+import Chart from "@/components/Chart";
 import Stars from "@/components/Stars";
 import StoreIcon from "@/components/StoreIcon";
 
@@ -39,7 +40,7 @@ const Histogram = ({ histogram }) => {
 };
 
 // One store's side of an app. full: adds the breakdown, release notes and the rest of the facts.
-const StorePanel = ({ store, full }) => {
+const StorePanel = ({ appId, store, full }) => {
   const { t, errorText, fmtDate, fmtMB, fmtNumber, fmtScore, timeAgo } = useLang();
   // lib/stores.js saves this text when Google Play gives no single value
   const varies = (value) => (value === "Varies by device" ? t.panel.varies : value);
@@ -66,6 +67,8 @@ const StorePanel = ({ store, full }) => {
           <span>{t.panel.ratings(store.ratings, fmtNumber(store.ratings))}</span>
         </div>
       </div>
+
+      <Chart appId={appId} store={store} />
 
       {full && store.histogram && <Histogram histogram={store.histogram} />}
 

@@ -6,7 +6,7 @@ export const DAY = 24 * 60 * 60 * 1000;
 export const fold = (text) => text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replaceAll("ı", "i").trim();
 
 // App Store first, whichever was added first
-export const storesOf = (app) => ["ios", "android"].filter((key) => app.stores[key]).map((key) => ({ key, ...app.stores[key] }));
+export const storesOf = (app) => ["ios", "android"].filter((key) => app.stores[key]).map((key) => ({ key, ...app.stores[key], chart: app.charts?.[key] }));
 
 // name and icon come from the first store the app is on
 export const identityOf = (app) => storesOf(app)[0];

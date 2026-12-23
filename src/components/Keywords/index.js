@@ -4,11 +4,11 @@ import { X } from "lucide-react";
 
 // Components
 import ConfirmDialog from "@/components/ConfirmDialog";
+import Rank from "@/components/Rank";
 import StoreIcon from "@/components/StoreIcon";
 
 // Partials
 import AddKeyword from "./partials/AddKeyword";
-import Rank from "./partials/Rank";
 import Trend from "./partials/Trend";
 
 // Hooks
@@ -51,7 +51,7 @@ const Keywords = ({ app, name, settings }) => {
             <li key={s.key}>
               <StoreIcon store={s.key} />
               <span>{s.free === false ? t.keywords.paidChart(s.category) : t.keywords.freeChart(s.category)}</span>
-              <Rank points={app.charts[s.key]} days={days} depth={CHART_DEPTH[s.key]} />
+              <Rank points={app.charts[s.key]} days={days} depth={CHART_DEPTH} />
             </li>
           ))}
       </ul>
