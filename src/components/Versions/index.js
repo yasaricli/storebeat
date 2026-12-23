@@ -22,7 +22,7 @@ const Versions = ({ app, name, settings: { limit, few } }) => {
       <h2>{t.versions.title}{name && `, ${name}`}</h2>
       <p className={Styles.hint}>{t.versions.hint(ENOUGH)}</p>
       {!versions.length && <p>{t.versions.empty}</p>}
-      <ul className={Styles.list}>
+      <ul className={`cardList ${Styles.list}`}>
         {versions.map((v) => (
           <li key={v.version} data-few={v.count < ENOUGH || undefined}>
             <span className={Styles.version}>{v.version}</span>

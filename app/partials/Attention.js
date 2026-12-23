@@ -31,7 +31,7 @@ const Attention = ({ reviews, showApp, settings: { show, days, limit } }) => {
       </h2>
       <p className={Styles.hint}>{t.attention.hints[show](days)}</p>
       {!found.length && <p>{good ? t.reviews.noMatch : t.attention.none}</p>}
-      <ul className={Styles.rows}>
+      <ul className={`cardList ${Styles.rows}`}>
         {found.slice(0, limit).map((r) => (
           <li key={r.store + r.id}>
             <div className={Styles.meta}>

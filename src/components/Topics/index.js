@@ -31,7 +31,7 @@ const Topics = ({ reviews, names, settings: { days, limit } }) => {
       <h2>{t.topics.title}</h2>
       <p className={Styles.hint}>{t.topics.hint(days, bad.length)}</p>
       {!topics.length && <p>{t.topics.empty}</p>}
-      <ul className={Styles.list}>
+      <ul className={`cardList ${Styles.list}`}>
         {topics.map((topic) => (
           <li key={topic.word}>
             <details name={group}>

@@ -60,6 +60,19 @@ img { display: block; }
 
 .card { padding: 22px; border-radius: var(--radius); background: var(--card); min-width: 0; > h2 { padding-right: 32px; } }
 
+// a long list scrolls in its box, or it would stretch every box in its row; on phones each box has its own row
+.cardList {
+  @media (min-width: 860px) {
+    max-height: 380px;
+    // room for focus outlines and the scrollbar
+    margin-inline: -10px;
+    padding-inline: 10px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--axis) transparent;
+  }
+}
+
 .btn {
   display: inline-flex;
   align-items: center;

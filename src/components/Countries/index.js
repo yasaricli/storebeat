@@ -13,7 +13,7 @@ const Countries = ({ countries, settings: { limit } }) => {
     <section className="card">
       <h2>{t.countries.title}</h2>
       <p className={Styles.hint}>{t.countries.hint}</p>
-      <ul className={Styles.list}>
+      <ul className={`cardList ${Styles.list}`}>
         {countries
           .toSorted((a, b) => b.ratings - a.ratings)
           .slice(0, limit)
