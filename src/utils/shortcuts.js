@@ -30,11 +30,27 @@ export function versionsOf(app) {
     (r) => r.version,
   );
   return [...groups.values()]
-    .map((list) => ({ version: list[0].version, count: list.length, average: list.reduce((sum, r) => sum + r.score, 0) / list.length }))
+    .map((list) => ({ version: list[0].version, count: list.length, average: meanOf(list) }))
     .sort((a, b) => b.version.localeCompare(a.version, "en", { numeric: true }));
 }
 
 const round = (score) => (score == null ? null : Math.round(score * 100) / 100);
+
+const meanOf = (reviews) => (reviews.length ? reviews.reduce((sum, r) => sum + r.score, 0) / reviews.length : null);
+
+// The reviews of the last days next to those of as many days before.
+// before is null when the kept reviews don't reach back that far: the stores only give the latest ones
+export function reviewsMoved(reviews, days, now = Date.now()) {
+  const [since, start] = [1, 2].map((times) => new Date(now - times * days * DAY).toISOString());
+  const recent = reviews.filter((r) => r.date > since);
+  const earlier = reviews.filter((r) => r.date > start && r.date <= since);
+  return {
+    count: recent.length,
+    average: meanOf(recent),
+    stars: [5, 4, 3, 2, 1].map((score) => ({ score, count: recent.filter((r) => r.score === score).length })).filter((s) => s.count),
+    before: earlier.length && reviews.some((r) => r.date <= start) ? { count: earlier.length, average: meanOf(earlier) } : null,
+  };
+}
 
 // what moved on a store in the last days, or since tracking started when that's shorter
 export function changesOf(store, days, now = Date.now()) {
@@ -42,7 +58,6 @@ export function changesOf(store, days, now = Date.now()) {
   const base = store.history.findLast((h) => h.date <= since) ?? store.history[0];
   return {
     released: store.updatedAt > since,
-    newReviews: store.reviews.filter((r) => r.date > since).length,
     ratingsAdded: store.ratings - base.ratings,
     listing: (store.changes ?? []).filter((c) => c.date > since).map((c) => c.field),
     scoreFrom: round(base.score),
@@ -61,6 +76,20 @@ export function columnsOf(reviews, start, end, count) {
     column.counts[r.score] = (column.counts[r.score] ?? 0) + 1;
   }
   return columns;
+}
+
+// how far a beat of the review pulse goes per star away from 3, in percent of the plot's height
+export const BEAT = 22;
+
+// The beat at a point of the plot: the dot under it, or else the nearest in time.
+// beats: reviews with x in percent; left, top, width and height in pixels
+export function beatAt(beats, left, top, { width, height }) {
+  const across = (b) => Math.abs((b.x / 100) * width - left);
+  const away = (b) => Math.hypot(across(b), (0.5 - ((b.score - 3) * BEAT) / 100) * height - top);
+  const nearest = (distance) => beats.reduce((best, b) => (distance(b) < distance(best) ? b : best));
+  const dot = nearest(away);
+  // a bit more than a dot, for fingers
+  return away(dot) <= 12 ? dot : nearest(across);
 }
 
 // the lines only one of two texts has

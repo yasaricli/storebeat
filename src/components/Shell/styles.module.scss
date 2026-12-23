@@ -2,6 +2,15 @@
 
 .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0; }
 
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  // no room for it on small screens, the header would take two rows
+  @media (max-width: 780px) { a + a { display: none; } }
+}
+
 .logo { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 700; letter-spacing: -0.03em; }
 
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; }

@@ -17,11 +17,12 @@ import useAppsStore from "@/store/useAppsStore";
 import { CATEGORIES, MAX_NOTE } from "@/lib/marks";
 
 // Styles
-import Styles from "../styles.module.scss";
+import Styles from "./styles.module.scss";
 
 export const CATEGORY_ICONS = { bug: Bug, speed: Gauge, request: Lightbulb, price: CreditCard, support: LifeBuoy, praise: Heart, other: MessageCircle };
 
-const ReviewCard = ({ review: r, showApp }) => {
+// A review with its category and note. showApp: names the app; lines: how many before "read all", "none" shows everything
+const ReviewCard = ({ review: r, showApp, lines = 6 }) => {
   const { t, fmtDate } = useLang();
   const mark = useAppsStore((state) => state.mark);
   // the text being written, null while not editing
@@ -54,7 +55,7 @@ const ReviewCard = ({ review: r, showApp }) => {
       </div>
 
       {r.title && <h3>{r.title}</h3>}
-      <LongText lines={6}>{r.text}</LongText>
+      <LongText lines={lines}>{r.text}</LongText>
       <small>{[r.author, showApp && r.app, r.version && `v${r.version}`].filter(Boolean).join(", ")}</small>
 
       {r.reply && (
@@ -79,7 +80,11 @@ const ReviewCard = ({ review: r, showApp }) => {
           className={Styles.editor}
           onSubmit={save}
           onKeyDown={(e) => {
-            if (e.key === "Escape") setDraft(null);
+            if (e.key === "Escape") {
+              // only the note, not the dialog the card may be in
+              e.preventDefault();
+              setDraft(null);
+            }
             if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) e.currentTarget.requestSubmit();
           }}
         >

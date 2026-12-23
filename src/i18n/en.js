@@ -85,6 +85,8 @@ const en = {
     hint: "What moved on each store.",
     released: (version, date) => `Version ${version} went live on ${date}`,
     newReviews: (count) => (count ? `${count} new ${n(count, "review", "reviews")}` : "No new reviews"),
+    average: (score) => `${score} stars on average`,
+    before: (days, count, score) => `${n(days, "The day", `The ${days} days`)} before: ${count} ${n(count, "review", "reviews")}, ${score} on average`,
     ratings: (signed) => `${signed} ratings`,
     score: (from, to) => `Rating went from ${from} to ${to}`,
     since: (date) => `Ratings counted since ${date}`,
@@ -104,6 +106,8 @@ const en = {
     title: "Review pulse",
     empty: "No written reviews yet.",
     label: (count, date) => `${count} reviews since ${date}; each one is listed under Reviews`,
+    older: "Older",
+    newer: "Newer",
     today: "Today",
   },
 

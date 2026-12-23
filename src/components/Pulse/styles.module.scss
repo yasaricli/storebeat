@@ -26,7 +26,8 @@
   li::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
 }
 
-.chart { flex: 1; display: flex; gap: 16px; min-height: 180px; }
+// fills its box, but stays readable next to a very tall one
+.chart { flex: 1; display: flex; gap: 16px; min-height: 180px; max-height: 420px; }
 
 .scale { display: flex; flex-direction: column; justify-content: space-between; color: var(--text-2); font-size: 12px; white-space: nowrap; }
 
@@ -34,6 +35,7 @@
   position: relative;
   flex: 1;
   touch-action: pan-y;
+  cursor: pointer;
 
   &::before { content: ""; position: absolute; inset: 50% 0 auto; height: 1px; background: var(--axis); }
 
@@ -96,6 +98,21 @@
   p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   small { color: var(--text-2); font-size: 12px; }
   ul { margin: 4px 0 0; b { margin: 0; } }
+}
+
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--text-2);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+
+  b { color: var(--text); font-weight: 600; }
+  // above the buttons on phones, three don't fit next to each other
+  @media (max-width: 480px) { span { order: -1; flex-basis: 100%; text-align: center; } }
 }
 
 .dates { display: flex; justify-content: space-between; margin: 10px 0 0 40px; color: var(--text-2); font-size: 12px; }

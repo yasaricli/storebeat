@@ -85,6 +85,8 @@ const de = {
     hint: "Was sich in den Stores verändert hat.",
     released: (version, date) => `Version ${version} ist seit ${date} verfügbar`,
     newReviews: (count) => (count ? `${count} neue ${n(count, "Rezension", "Rezensionen")}` : "Keine neuen Rezensionen"),
+    average: (score) => `im Schnitt ${score}`,
+    before: (days, count, score) => `${n(days, "Am Tag", `In den ${days} Tagen`)} davor: ${count} ${n(count, "Rezension", "Rezensionen")}, im Schnitt ${score}`,
     ratings: (signed) => `${signed} Bewertungen`,
     score: (from, to) => `Bewertung von ${from} auf ${to}`,
     since: (date) => `Bewertungen gezählt seit ${date}`,
@@ -104,6 +106,8 @@ const de = {
     title: "Puls der Rezensionen",
     empty: "Noch keine Rezensionen.",
     label: (count, date) => `${count} Rezensionen seit ${date}; alle stehen unter Rezensionen`,
+    older: "Älter",
+    newer: "Neuer",
     today: "Heute",
   },
 

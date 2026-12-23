@@ -4,22 +4,37 @@ import { useState } from "react";
 import Stars from "@/components/Stars";
 import StoreIcon from "@/components/StoreIcon";
 
+// Partials
+import ReviewDialog from "./ReviewDialog";
+
 // Hooks
 import useLang from "@/hooks/useLang";
+
+// Utils
+import { BEAT, beatAt } from "@/utils/shortcuts";
 
 // Styles
 import Styles from "../styles.module.scss";
 
-// Every review as a beat: up for 4-5 stars, down for 1-2, on the line for 3
+// Every review as a beat: up for 4-5 stars, down for 1-2, on the line for 3. A click opens it
 const Beats = ({ reviews, start, now }) => {
   const { t, fmtDate } = useLang();
   const [active, setActive] = useState(null);
+  // which one is open: marking it replaces the review itself
+  const [openKey, setOpenKey] = useState(null);
+  const keyOf = (r) => r.store + r.id;
+  const opened = reviews.find((r) => keyOf(r) === openKey);
   const beats = reviews.map((r) => ({ ...r, x: ((new Date(r.date) - start) / (now - start)) * 100 }));
 
-  const track = (e) => {
+  const under = (e) => {
     const box = e.currentTarget.getBoundingClientRect();
-    const x = ((e.clientX - box.left) / box.width) * 100;
-    setActive(beats.reduce((best, b) => (Math.abs(b.x - x) < Math.abs(best.x - x) ? b : best)));
+    return beatAt(beats, e.clientX - box.left, e.clientY - box.top, box);
+  };
+  const track = (e) => setActive(under(e));
+
+  const open = (e) => {
+    setOpenKey(keyOf(under(e)));
+    setActive(null);
   };
 
   return (
@@ -29,9 +44,9 @@ const Beats = ({ reviews, start, now }) => {
         <span>3 ★</span>
         <span>1 ★</span>
       </div>
-      <div className={Styles.plot} role="img" aria-label={t.pulse.label(beats.length, fmtDate(start))} onPointerMove={track} onPointerDown={track} onPointerLeave={() => setActive(null)}>
+      <div className={Styles.plot} role="img" aria-label={t.pulse.label(beats.length, fmtDate(start))} onPointerMove={track} onPointerDown={track} onPointerLeave={() => setActive(null)} onClick={open}>
         {beats.map((b) => (
-          <i key={b.store + b.id} data-score={b.score} data-down={b.score < 3 || undefined} data-active={active?.id === b.id || undefined} style={{ left: `${b.x}%`, height: `${Math.abs(b.score - 3) * 22}%` }} />
+          <i key={keyOf(b)} data-score={b.score} data-down={b.score < 3 || undefined} data-active={(active && keyOf(active) === keyOf(b)) || undefined} style={{ left: `${b.x}%`, height: `${Math.abs(b.score - 3) * BEAT}%` }} />
         ))}
         {active && (
           <div className={Styles.tip} style={{ left: `clamp(120px, ${active.x}%, calc(100% - 120px))` }}>
@@ -46,6 +61,7 @@ const Beats = ({ reviews, start, now }) => {
           </div>
         )}
       </div>
+      {opened && <ReviewDialog review={opened} reviews={reviews} onChange={(r) => setOpenKey(keyOf(r))} onClose={() => setOpenKey(null)} />}
     </div>
   );
 };

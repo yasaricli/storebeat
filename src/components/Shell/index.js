@@ -3,6 +3,8 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import { LayoutDashboard, Monitor, Moon, RefreshCw, Sun } from "lucide-react";
+// Lucide has no brand icons
+import { SiGithub } from "react-icons/si";
 
 // Components
 import AddAppDialog from "@/components/AddAppDialog";
@@ -19,6 +21,7 @@ import useThemeStore from "@/store/useThemeStore";
 
 // Utils
 import { LANG_NAMES } from "@/i18n";
+import { version } from "../../../package.json";
 import { storesOf } from "@/utils/shortcuts";
 
 // Styles
@@ -62,9 +65,15 @@ const Shell = ({ children }) => {
   return (
     <div className={Styles.shell}>
       <header className={Styles.head}>
-        <Link href="/" className={Styles.logo}>
-          <img src="/icon.svg" alt="" width={32} height={32} /> Storebeat
-        </Link>
+        <div className={Styles.brand}>
+          <Link href="/" className={Styles.logo}>
+            <img src="/icon.svg" alt="" width={32} height={32} /> Storebeat
+          </Link>
+          <a href="https://github.com/yasaricli/storebeat" target="_blank" rel="noreferrer" className={Styles.quiet} aria-label={`GitHub, v${version}`} title="GitHub">
+            <SiGithub size={17} aria-hidden="true" />
+            <span>v{version}</span>
+          </a>
+        </div>
         {lang && (
           <div className={Styles.actions}>
             {!!apps.length && (

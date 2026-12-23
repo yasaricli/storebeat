@@ -71,7 +71,23 @@
 
 .meta { display: flex; align-items: center; gap: 8px; time { margin-left: auto; color: var(--text-2); font-size: 13px; } }
 
-.change { display: flex; gap: 12px; svg { margin-top: 4px; } }
+.change { display: flex; gap: 12px; > svg { flex: none; margin-top: 4px; } > div { flex: 1; min-width: 0; } }
+
+.written { display: flex; align-items: center; gap: 6px; svg { flex: none; color: var(--score-1); &[data-up] { color: var(--score-5); } } }
+
+// one bar, each part as wide as its share of the reviews
+.rows .stars {
+  display: flex;
+  gap: 2px;
+  margin: 8px 0;
+
+  li { flex-basis: 0; min-width: 44px; padding: 0; border: 0; color: var(--text-2); font-size: 12px; white-space: nowrap; }
+  li::before { content: ""; display: block; height: 8px; margin-bottom: 4px; background: var(--c); }
+  li:first-child::before { border-radius: 4px 0 0 4px; }
+  li:last-child::before { border-radius: 0 4px 4px 0; }
+  li:only-child::before { border-radius: 4px; }
+  b { color: var(--text); font-weight: 600; }
+}
 
 .scroll {
   overflow-x: auto;

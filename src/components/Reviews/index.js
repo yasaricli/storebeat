@@ -4,12 +4,10 @@ import { useState } from "react";
 import { Download, Search, StickyNote, Tag } from "lucide-react";
 
 // Components
+import ReviewCard, { CATEGORY_ICONS } from "@/components/ReviewCard";
 import Select from "@/components/Select";
 import Stars from "@/components/Stars";
 import StoreIcon from "@/components/StoreIcon";
-
-// Partials
-import ReviewCard, { CATEGORY_ICONS } from "./partials/ReviewCard";
 
 // Hooks
 import useLang from "@/hooks/useLang";

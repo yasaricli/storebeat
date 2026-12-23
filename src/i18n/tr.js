@@ -83,6 +83,8 @@ const tr = {
     hint: "Mağazalarda neler değişti.",
     released: (version, date) => `${version} sürümü ${date} tarihinde yayına girdi`,
     newReviews: (count) => (count ? `${count} yeni yorum` : "Yeni yorum yok"),
+    average: (score) => `ortalama ${score}`,
+    before: (days, count, score) => `Önceki ${days} günde ${count} yorum, ortalama ${score}`,
     ratings: (signed) => `${signed} puanlama`,
     score: (from, to) => `Puan ${from} iken ${to} oldu`,
     since: (date) => `Puanlama takibinin başlangıcı: ${date}`,
@@ -102,6 +104,8 @@ const tr = {
     title: "Yorum nabzı",
     empty: "Henüz yazılı yorum yok.",
     label: (count, date) => `${date} tarihinden beri ${count} yorum; hepsi Yorumlar bölümünde listeleniyor`,
+    older: "Daha eski",
+    newer: "Daha yeni",
     today: "Bugün",
   },
 

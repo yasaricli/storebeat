@@ -11,7 +11,7 @@ export const SETTINGS = {
   versions: { limit: ["8", ["5", "8", "15", "30"]], few: ["show", ["show", "hide"]] },
   competitors: { sort: ["average", ["average", "ratings", "updated"]] },
   keywords: { days: ["7", ["1", "7", "30", "90"]] },
-  topics: { days: ["90", ["30", "90", "365"]], limit: ["8", ["5", "8", "15"]] },
+  topics: { days: ["365", ["30", "90", "365"]], limit: ["8", ["5", "8", "15"]] },
   countries: { limit: ["8", ["5", "8", "15", "30"]] },
   history: { store: STORE },
   reviews: { order: ["newest", ["newest", "oldest", "lowest", "highest"]], limit: ["12", ["12", "24", "48"]] },
