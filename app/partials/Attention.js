@@ -1,4 +1,5 @@
 // Components
+import LongText from "@/components/LongText";
 import Stars from "@/components/Stars";
 import StoreIcon from "@/components/StoreIcon";
 
@@ -39,7 +40,7 @@ const Attention = ({ reviews, showApp, settings: { show, days, limit } }) => {
               {r.store === "android" && !good && <span className={Styles.tag}>{t.attention.noReply}</span>}
               <time dateTime={r.date}>{fmtDate(r.date)}</time>
             </div>
-            <p className={Styles.clamp}>{[r.title, r.text].filter(Boolean).join(". ")}</p>
+            <LongText lines={3}>{[r.title, r.text].filter(Boolean).join(". ")}</LongText>
             <small>{[r.author, showApp && r.app, r.version && `v${r.version}`].filter(Boolean).join(", ")}</small>
           </li>
         ))}

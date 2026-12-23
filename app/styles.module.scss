@@ -71,8 +71,6 @@
 
 .meta { display: flex; align-items: center; gap: 8px; time { margin-left: auto; color: var(--text-2); font-size: 13px; } }
 
-.clamp { margin: 6px 0 2px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
-
 .change { display: flex; gap: 12px; svg { margin-top: 4px; } }
 
 .scroll {

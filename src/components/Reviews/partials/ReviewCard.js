@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Bug, CreditCard, Gauge, Heart, LifeBuoy, Lightbulb, MessageCircle, Pencil, StickyNote, Tag } from "lucide-react";
 
 // Components
+import LongText from "@/components/LongText";
 import Select from "@/components/Select";
 import Stars from "@/components/Stars";
 import StoreIcon from "@/components/StoreIcon";
@@ -20,17 +21,12 @@ import Styles from "../styles.module.scss";
 
 export const CATEGORY_ICONS = { bug: Bug, speed: Gauge, request: Lightbulb, price: CreditCard, support: LifeBuoy, praise: Heart, other: MessageCircle };
 
-// about six lines, what the card shows before "read all"
-const LONG = 230;
-
 const ReviewCard = ({ review: r, showApp }) => {
   const { t, fmtDate } = useLang();
   const mark = useAppsStore((state) => state.mark);
-  const [open, setOpen] = useState(false);
   // the text being written, null while not editing
   const [draft, setDraft] = useState(null);
   const [saving, setSaving] = useState(false);
-  const long = r.text.length > LONG;
 
   const options = [
     { value: "", label: t.reviews.pick, icon: <Tag size={15} aria-hidden="true" /> },
@@ -58,12 +54,7 @@ const ReviewCard = ({ review: r, showApp }) => {
       </div>
 
       {r.title && <h3>{r.title}</h3>}
-      <p className={long && !open ? Styles.clamp : undefined}>{r.text}</p>
-      {long && (
-        <button type="button" className={Styles.link} onClick={() => setOpen(!open)} aria-expanded={open}>
-          {open ? t.reviews.less : t.reviews.all}
-        </button>
-      )}
+      <LongText lines={6}>{r.text}</LongText>
       <small>{[r.author, showApp && r.app, r.version && `v${r.version}`].filter(Boolean).join(", ")}</small>
 
       {r.reply && (

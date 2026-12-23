@@ -1,6 +1,7 @@
 import { useId } from "react";
 
 // Components
+import LongText from "@/components/LongText";
 import Stars from "@/components/Stars";
 import StoreIcon from "@/components/StoreIcon";
 
@@ -46,7 +47,7 @@ const Topics = ({ reviews, names, settings: { days, limit } }) => {
                   <span>
                     <StoreIcon store={r.store} size={13} /> <Stars score={r.score} size={12} /> {fmtDate(r.date)}
                   </span>
-                  <p>{[r.title, r.text].filter(Boolean).join(". ")}</p>
+                  <LongText lines={4}>{[r.title, r.text].filter(Boolean).join(". ")}</LongText>
                 </blockquote>
               ))}
             </details>

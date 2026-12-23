@@ -71,11 +71,7 @@
   footer { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: auto; padding-top: 14px; }
 }
 
-.clamp { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 6; }
-
 .meta { display: flex; align-items: center; gap: 8px; width: 100%; time { margin-left: auto; color: var(--text-2); font-size: 13px; } }
-
-.link { margin-top: 4px; padding: 0; border: 0; background: none; color: var(--text-2); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; &:hover { color: var(--text); } }
 
 .add {
   display: inline-flex;

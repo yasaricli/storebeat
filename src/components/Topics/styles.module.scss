@@ -25,7 +25,6 @@
     background: var(--sunken);
 
     > span { display: flex; align-items: center; gap: 8px; color: var(--text-2); font-size: 13px; }
-    > p { display: -webkit-box; margin-top: 4px; overflow: hidden; overflow-wrap: anywhere; -webkit-line-clamp: 4; -webkit-box-orient: vertical; }
   }
 }
 
