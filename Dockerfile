@@ -14,6 +14,7 @@ ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=4300 HOSTNAME=0.0.0.0
 COPY --from=build /app/.next/standalone ./
 COPY --from=build /app/.next/static ./.next/static
 COPY --from=build /app/lib ./lib
+COPY LICENSE ./
 VOLUME /app/data
 EXPOSE 4300
 CMD ["node", "server.js"]
