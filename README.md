@@ -113,3 +113,7 @@ docker exec storebeat node -e "import('./lib/notify.js').then((n) => n.notify('S
 ## Built with
 
 Next.js, React, zustand and SCSS modules. Data is one JSON file, no database.
+
+## License
+
+[MIT](LICENSE)
