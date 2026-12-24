@@ -2,13 +2,10 @@
 import useLang from "@/hooks/useLang";
 
 // Utils
-import { versionsOf } from "@/utils/shortcuts";
+import { ENOUGH, versionsOf } from "@/utils/shortcuts";
 
 // Styles
 import Styles from "./styles.module.scss";
-
-// fewer reviews than this say little about a version
-const ENOUGH = 5;
 
 // name: the app's, for pages that show several; settings: { limit, few }
 const Versions = ({ app, name, settings: { limit, few } }) => {

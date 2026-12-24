@@ -6,8 +6,11 @@ import { ChevronRight, GitCompareArrows } from "lucide-react";
 // Components
 import AddAppDialog from "@/components/AddAppDialog";
 import Board from "@/components/Board";
+import Complaints from "@/components/Complaints";
+import Goal from "@/components/Goal";
 import Keywords from "@/components/Keywords";
 import Pulse from "@/components/Pulse";
+import Release from "@/components/Release";
 import Reviews from "@/components/Reviews";
 import StorePanel from "@/components/StorePanel";
 import Topics from "@/components/Topics";
@@ -127,6 +130,9 @@ const Home = () => {
           { id: "overview", kind: "pulse", title: t.home.overview, reviews, wide: true, content: (settings) => <Overview stores={stores} reviews={reviews} settings={settings} /> },
           ...apps.map((app) => ({ id: `app:${app.id}`, kind: "app", title: identityOf(app).name, content: (settings) => <AppCard app={app} settings={settings} /> })),
           ...apps.map((app) => ({ id: `versions:${app.id}`, kind: "versions", title: [t.versions.title, nameOf(app)].filter(Boolean).join(", "), content: (settings) => <Versions app={app} name={nameOf(app)} settings={settings} /> })),
+          { id: "complaints", kind: "complaints", title: t.complaints.title, reviews, content: (settings) => <Complaints reviews={reviews} showApp={apps.length > 1} settings={settings} /> },
+          ...apps.map((app) => ({ id: `release:${app.id}`, kind: "release", title: [t.release.title, nameOf(app)].filter(Boolean).join(", "), content: (settings) => <Release app={app} name={nameOf(app)} settings={settings} /> })),
+          ...apps.map((app) => ({ id: `goal:${app.id}`, kind: "goal", title: [t.goal.title, nameOf(app)].filter(Boolean).join(", "), content: (settings) => <Goal stores={storesOf(app)} name={nameOf(app)} settings={settings} /> })),
           { id: "topics", kind: "topics", title: t.topics.title, reviews, content: (settings) => <Topics reviews={reviews} names={stores.map((s) => s.name)} settings={settings} /> },
           ...apps
             .filter((app) => app.keywords?.length)

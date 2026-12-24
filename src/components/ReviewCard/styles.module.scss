@@ -17,6 +17,8 @@
 
 .meta { display: flex; align-items: center; gap: 8px; width: 100%; time { margin-left: auto; color: var(--text-2); font-size: 13px; } }
 
+.guessed { display: inline-flex; align-items: center; gap: 4px; padding: 0 6px; color: var(--text-2); font-size: 13px; }
+
 .add {
   display: inline-flex;
   align-items: center;

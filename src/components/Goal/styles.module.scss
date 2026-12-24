@@ -1,0 +1,12 @@
+.hint { margin: 4px 0 4px; color: var(--text-2); font-size: 14px; }
+
+.list {
+  li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  li:last-child { padding-bottom: 0; border-bottom: 0; }
+  div { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+  small { margin-left: auto; color: var(--text-2); font-size: 13px; }
+  b { display: block; margin-top: 4px; font-size: 20px; font-weight: 650; letter-spacing: -0.02em; }
+  p { margin-top: 2px; color: var(--text-2); font-size: 13px; }
+}
+
+.tag { padding: 1px 8px; border-radius: 8px; background: var(--sunken); color: var(--text-2); font-size: 12px; font-weight: 550; }

@@ -1,3 +1,4 @@
+// Rows with a bar that open to the reviews behind them
 .hint { margin: 4px 0 12px; color: var(--text-2); font-size: 14px; }
 
 .list {
@@ -15,8 +16,10 @@
     &::-webkit-details-marker { display: none; }
     &:hover b { text-decoration: underline; text-underline-offset: 3px; }
   }
-  b { overflow-wrap: anywhere; }
-  small { color: var(--text-2); font-size: 13px; font-variant-numeric: tabular-nums; text-align: right; }
+  &[data-moved] summary { grid-template-columns: minmax(0, 120px) minmax(0, 1fr) 80px 38px; gap: 12px; }
+  @media (max-width: 480px) { &[data-moved] summary { grid-template-columns: 92px minmax(0, 1fr) 68px 34px; gap: 8px; } }
+  summary b { overflow-wrap: anywhere; }
+  summary small { color: var(--text-2); font-size: 13px; font-variant-numeric: tabular-nums; text-align: right; }
 
   blockquote {
     margin: 6px 0;
@@ -29,3 +32,7 @@
 }
 
 .track { height: 8px; border-radius: 4px; background: var(--sunken); overflow: hidden; i { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--score-1); } }
+
+.moved { display: inline-flex; align-items: center; justify-content: flex-end; color: var(--score-5); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; &[data-up] { color: var(--score-1); } }
+
+.cards { display: grid; gap: 8px; margin: 6px 0 10px; }

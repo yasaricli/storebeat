@@ -1,0 +1,19 @@
+.hint { margin: 4px 0 12px; color: var(--text-2); font-size: 14px; }
+
+.few { margin-bottom: 12px; padding: 10px 14px; border-radius: 12px; background: var(--sunken); font-size: 14px; }
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+
+  th, td { padding: 9px 8px 9px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+  // the longest label, in German, fits on a phone
+  thead td { width: 41%; }
+  tbody tr:last-child > * { border-bottom: 0; }
+  tbody th { color: var(--text-2); font-weight: 500; }
+  thead th { font-size: 16px; font-weight: 650; small { display: block; font-weight: 500; } }
+  small { color: var(--text-2); font-size: 13px; }
+}

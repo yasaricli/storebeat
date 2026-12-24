@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Bug, CreditCard, Gauge, Heart, LifeBuoy, Lightbulb, MessageCircle, Pencil, StickyNote, Tag } from "lucide-react";
+import { Bug, CreditCard, Gauge, Heart, LifeBuoy, Lightbulb, MessageCircle, Pencil, Sparkles, StickyNote, Tag } from "lucide-react";
 
 // Components
 import LongText from "@/components/LongText";
@@ -30,7 +30,7 @@ const ReviewCard = ({ review: r, showApp, lines = 6 }) => {
   const [saving, setSaving] = useState(false);
 
   const options = [
-    { value: "", label: t.reviews.pick, icon: <Tag size={15} aria-hidden="true" /> },
+    { value: "", label: r.category ? t.reviews.none : t.reviews.pick, icon: <Tag size={15} aria-hidden="true" /> },
     ...CATEGORIES.map((value) => {
       const Icon = CATEGORY_ICONS[value];
       return { value, label: t.categories[value], icon: <Icon size={15} aria-hidden="true" /> };
@@ -99,7 +99,12 @@ const ReviewCard = ({ review: r, showApp, lines = 6 }) => {
       )}
 
       <footer>
-        <Select label={t.reviews.category} value={r.category ?? ""} options={options} onChange={(value) => mark(r, { category: value || null })} active={!!r.category} />
+        <Select label={t.reviews.category} value={r.category ?? ""} options={options} onChange={(value) => mark(r, { category: value || null })} active={!!r.category && !r.guessed} />
+        {r.guessed && r.category && (
+          <span className={Styles.guessed} title={t.reviews.guessedHint}>
+            <Sparkles size={13} aria-hidden="true" /> {t.reviews.guessed}
+          </span>
+        )}
         {draft === null && !r.note && (
           <button type="button" className={Styles.add} onClick={() => setDraft("")}>
             <StickyNote size={15} aria-hidden="true" /> {t.reviews.addNote}

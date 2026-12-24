@@ -12,8 +12,11 @@ Ratings, reviews and releases of your apps on the App Store and Google Play, on 
 
 - **Both stores together**: rating, stars breakdown, version, release dates, size and installs
 - **Review pulse**: every written review on a timeline, colored by stars and one click from its text, or as columns
-- **Reviews you can work with**: search, filter by store, stars or version, file under a category and add your own notes
+- **Reviews you can work with**: search, filter by store, stars or version, add your own notes. Each one gets a category from its words, which you can correct
 - **Needs attention**: recent low reviews nobody answered
+- **What people complain about**: low reviews by category, next to the period before
+- **Version report card**: the newest version next to the one before, with rating, complaints and category place
+- **Rating goal**: how many 5 star ratings it takes to get where you want
 - **What bad reviews mention**: the words that keep coming back, one click from the reviews behind them
 - **Search ranking**: your place for up to 20 keywords per app with the trend and where competitors are
 - **Category ranking**: your place next to the rating on both stores; click it for the top 200 of the category
@@ -29,7 +32,7 @@ Ratings, reviews and releases of your apps on the App Store and Google Play, on 
 
 ![The apps around yours in the category, with their ratings](docs/category.png)
 
-![Search ranking, words from bad reviews and ratings by country](docs/ranking.png)
+![Search ranking, complaints by category, version report card and rating goal](docs/ranking.png)
 
 ## Run it with Docker
 

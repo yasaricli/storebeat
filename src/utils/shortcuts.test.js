@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { beatAt, changesOf, columnsOf, diffLines, reviewsMoved, versionsOf, fold } from "./shortcuts.js";
+import { beatAt, changesOf, columnsOf, complaintsMoved, diffLines, fiveStarsTo, releasesOf, reviewsMoved, reviewsOf, versionsOf, fold } from "./shortcuts.js";
 
 const now = Date.parse("2026-12-20T00:00:00Z");
 const entry = (date, ratings, score) => ({ date, ratings, score, version: "1" });
@@ -31,6 +31,29 @@ assert.deepEqual(reviewsMoved([], 7, now), { count: 0, average: null, stars: [],
 const review = (version, score) => ({ id: version + score, date: "2026-12-01", version, score });
 const app = { stores: { ios: { name: "A", reviews: [review("1.9", 5), review("1.10", 1), review(null, 5)] }, android: { reviews: [review("1.10", 2)] } } };
 assert.deepEqual(versionsOf(app).map((v) => [v.version, v.average, v.count]), [["1.10", 1.5, 2], ["1.9", 5, 1]]);
+
+// picked by hand, cleared by hand, and guessed
+const marked = (id, category) => ({ id, date: "2026-12-01", score: 1, text: "yavaş", ...(category !== undefined && { category }) });
+const filed = reviewsOf([{ stores: { ios: { reviews: [marked("a", "bug"), marked("b", null), marked("c")] } } }]);
+assert.deepEqual(filed.map((r) => [r.category, r.guessed]), [["bug", undefined], [null, undefined], ["speed", true]]);
+
+// this week next to the week before; nothing is said about that one when a store's reviews start later
+const bad = (day, category, store = "ios", score = 1) => ({ ...on(day, score), category, store });
+const complaints = [bad("19", "bug"), bad("18", "bug"), bad("17", "speed"), bad("17", "bug", "ios", 5), bad("10", "bug"), bad("01", null)];
+const moved = (list) => complaintsMoved(list, 7, now).map((c) => [c.category, c.reviews.length, c.before]);
+assert.deepEqual(moved(complaints), [["bug", 2, 1], ["speed", 1, 0]]);
+assert.deepEqual(moved([...complaints, bad("18", "speed", "android")]), [["bug", 2, null], ["speed", 2, null]]);
+
+// 1.10 came out on the 10th; its place is the latest one, the place of 1.9 is from before that
+const seen = (date, v) => ({ date: `2026-12-${date}`, version: v });
+const point = (date, rank) => ({ date: `2026-12-${date}`, rank });
+const followed = { ...app, charts: { ios: [point("05", 40), point("11", 30), point("12", null)], android: [point("12", 7)] }, stores: { ios: { ...app.stores.ios, version: "1.10", history: [seen("04", "1.9"), seen("10", "1.10")] }, android: { ...app.stores.android, version: "1.10", history: [seen("11", "1.10")] } } };
+assert.deepEqual(releasesOf(followed).map((v) => [v.version, v.count, v.average, v.places]), [["1.10", 2, 1.5, { ios: null, android: 7 }], ["1.9", 1, 5, { ios: 40, android: undefined }]]);
+assert.deepEqual(releasesOf(followed, "android").map((v) => [v.version, v.count]), [["1.10", 1]]);
+
+assert.equal(fiveStarsTo("4.0", { 1: 479, 2: 80, 3: 92, 4: 142, 5: 838 }), 851);
+assert.equal(fiveStarsTo("4.1", { 1: 0, 2: 0, 3: 0, 4: 9, 5: 1 }), 0);
+assert.equal(fiveStarsTo("4.5", { 1: 0, 2: 0, 3: 0, 4: 1, 5: 0 }), 1);
 
 assert.equal(fold(" ÖDEME Işık "), "odeme isik");
 assert.equal(fold("İade"), "iade");

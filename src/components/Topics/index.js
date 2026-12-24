@@ -13,7 +13,7 @@ import { DAY } from "@/utils/shortcuts";
 import { topicsOf } from "@/utils/topics";
 
 // Styles
-import Styles from "./styles.module.scss";
+import Styles from "@/styles/bars.module.scss";
 
 // enough to see what the word is about, the rest is in Reviews
 const SHOWN = 5;

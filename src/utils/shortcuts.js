@@ -1,3 +1,5 @@
+import { guessCategory } from "./categories.js";
+
 export const STORE_NAMES = { ios: "App Store", android: "Google Play" };
 
 export const DAY = 24 * 60 * 60 * 1000;
@@ -11,10 +13,13 @@ export const storesOf = (app) => ["ios", "android"].filter((key) => app.stores[k
 // name and icon come from the first store the app is on
 export const identityOf = (app) => storesOf(app)[0];
 
+// A review's category: the one picked by hand, also when that is none (null), or else a guess from its text (guessed: true)
+const categoryOf = (r) => (r.category !== undefined ? { category: r.category } : { category: guessCategory(fold(`${r.title ?? ""} ${r.text ?? ""}`), r.score), guessed: true });
+
 // every review of the given apps in one list, newest first
 export const reviewsOf = (apps) =>
   apps
-    .flatMap((app) => storesOf(app).flatMap((s) => s.reviews.map((r) => ({ ...r, store: s.key, appId: app.id, app: identityOf(app).name }))))
+    .flatMap((app) => storesOf(app).flatMap((s) => s.reviews.map((r) => ({ ...r, ...categoryOf(r), store: s.key, appId: app.id, app: identityOf(app).name }))))
     .sort((a, b) => b.date.localeCompare(a.date));
 
 // average weighted by how many people rated on each store; null without ratings
@@ -22,6 +27,9 @@ export function averageOf(stores) {
   const total = stores.reduce((sum, s) => sum + s.ratings, 0);
   return total ? stores.reduce((sum, s) => sum + (s.score ?? 0) * s.ratings, 0) / total : null;
 }
+
+// fewer reviews than this say little about a version
+export const ENOUGH = 5;
 
 const newestFirst = (a, b) => b.localeCompare(a, "en", { numeric: true });
 
@@ -55,6 +63,51 @@ export function reviewsMoved(reviews, days, now = Date.now()) {
     stars: [5, 4, 3, 2, 1].map((score) => ({ score, count: recent.filter((r) => r.score === score).length })).filter((s) => s.count),
     before: earlier.length && reviews.some((r) => r.date <= start) ? { count: earlier.length, average: meanOf(earlier) } : null,
   };
+}
+
+// 1 and 2 star reviews per category (null: none), most first
+export const complaintsOf = (reviews) =>
+  [...Map.groupBy(reviews.filter((r) => r.score < 3), (r) => r.category)].map(([category, list]) => ({ category, reviews: list })).sort((a, b) => b.reviews.length - a.reviews.length);
+
+// The complaints of the last days, each with how many there were in as many days before.
+// before is null when the kept reviews of a store don't reach back that far
+export function complaintsMoved(reviews, days, now = Date.now()) {
+  const [since, start] = [1, 2].map((times) => new Date(now - times * days * DAY).toISOString());
+  const reaches = [...Map.groupBy(reviews, (r) => r.appId + r.store).values()].every((list) => list.some((r) => r.date <= start));
+  const earlier = complaintsOf(reviews.filter((r) => r.date > start && r.date <= since));
+  return complaintsOf(reviews.filter((r) => r.date > since)).map((c) => ({ ...c, before: reaches ? (earlier.find((e) => e.category === c.category)?.reviews.length ?? 0) : null }));
+}
+
+// The newest version and the one before it: [{ version, count, average, complaints, places: { ios, android } }].
+// places: the last place in the category while the store was on that version, undefined when that wasn't followed yet, null when not in the chart
+export function releasesOf(app, store = "all") {
+  const stores = storesOf(app).filter((s) => store === "all" || s.key === store);
+  const reviews = reviewsOf([app]).filter((r) => store === "all" || r.store === store);
+  const versionAt = (s, date) => s.history.findLast((h) => h.date <= date)?.version;
+  const live = stores.flatMap((s) => [s, ...s.history]).filter((s) => /^\d/.test(s.version));
+  const newest = versionsIn(live)[0];
+
+  return versionsIn([...live, ...reviews])
+    .filter((v) => newest && newestFirst(v, newest) >= 0)
+    .slice(0, 2)
+    .map((version) => {
+      const written = reviews.filter((r) => r.version === version);
+      return {
+        version,
+        count: written.length,
+        average: meanOf(written),
+        complaints: complaintsOf(written),
+        places: Object.fromEntries(stores.map((s) => [s.key, s.chart?.findLast((p) => versionAt(s, p.date) === version)?.rank])),
+      };
+    });
+}
+
+// How many 5 star ratings bring the average up to the target, 0 when it is there already.
+// In tenths, so 4.1 isn't 4.0999
+export function fiveStarsTo(target, histogram) {
+  const goal = Math.round(target * 10);
+  const missing = Object.entries(histogram).reduce((sum, [star, count]) => sum + (goal - star * 10) * count, 0);
+  return Math.max(0, Math.ceil(missing / (50 - goal)));
 }
 
 // what moved on a store in the last days, or since tracking started when that's shorter

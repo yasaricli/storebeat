@@ -6,10 +6,13 @@ import { ArrowLeft, Trash2 } from "lucide-react";
 
 // Components
 import Board from "@/components/Board";
+import Complaints from "@/components/Complaints";
 import ConfirmDialog from "@/components/ConfirmDialog";
 import Countries from "@/components/Countries";
+import Goal from "@/components/Goal";
 import Keywords from "@/components/Keywords";
 import Pulse from "@/components/Pulse";
+import Release from "@/components/Release";
 import Reviews from "@/components/Reviews";
 import StoreIcon from "@/components/StoreIcon";
 import StorePanel from "@/components/StorePanel";
@@ -108,6 +111,9 @@ const AppPage = () => {
             ),
           },
           { id: "keywords", kind: "keywords", title: t.keywords.title, wide: true, content: (settings) => <Keywords app={app} settings={settings} /> },
+          { id: "complaints", kind: "complaints", title: t.complaints.title, reviews, content: (settings) => <Complaints reviews={reviews} settings={settings} /> },
+          { id: "release", kind: "release", title: t.release.title, content: (settings) => <Release app={app} settings={settings} /> },
+          { id: "goal", kind: "goal", title: t.goal.title, content: (settings) => <Goal stores={stores} settings={settings} /> },
           { id: "topics", kind: "topics", title: t.topics.title, reviews, content: (settings) => <Topics reviews={reviews} names={stores.map((s) => s.name)} settings={settings} /> },
           ...(app.countries?.length ? [{ id: "countries", kind: "countries", title: t.countries.title, content: (settings) => <Countries countries={app.countries} settings={settings} /> }] : []),
           { id: "versions", kind: "versions", title: t.versions.title, content: (settings) => <Versions app={app} settings={settings} /> },
