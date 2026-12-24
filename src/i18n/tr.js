@@ -7,7 +7,7 @@ const tr = {
   refreshing: "Yenileniyor…",
   cancel: "Vazgeç",
   close: "Kapat",
-  both: { stores: "İki mağaza", stars: "Tüm puanlar" },
+  both: { stores: "İki mağaza", stars: "Tüm puanlar", versions: "Tüm sürümler" },
   store: "Mağaza",
   stars: "Puan",
   starCount: (count) => `${count} yıldız`,

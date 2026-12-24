@@ -18,10 +18,10 @@ const WANTED = {
   good: (r) => r.score >= 4,
 };
 
-// Recent low reviews nobody answered, or the best ones. settings: { show, days, limit }. Apple doesn't publish replies, so only Google Play ones can drop off early.
-const Attention = ({ reviews, showApp, settings: { show, days, limit } }) => {
+// Recent low reviews nobody answered, or the best ones. settings: { show, days, limit, version }. Apple doesn't publish replies, so only Google Play ones can drop off early.
+const Attention = ({ reviews, showApp, settings: { show, days, limit, version } }) => {
   const { t, fmtDate } = useLang();
-  const found = reviews.filter((r) => WANTED[show](r) && Date.now() - new Date(r.date) < days * DAY);
+  const found = reviews.filter((r) => WANTED[show](r) && (version === "all" || r.version === version) && Date.now() - new Date(r.date) < days * DAY);
   const good = show === "good";
 
   return (

@@ -12,7 +12,7 @@ Ratings, reviews and releases of your apps on the App Store and Google Play, on 
 
 - **Both stores together**: rating, stars breakdown, version, release dates, size and installs
 - **Review pulse**: every written review on a timeline, colored by stars and one click from its text, or as columns
-- **Reviews you can work with**: search, filter, file under a category and add your own notes
+- **Reviews you can work with**: search, filter by store, stars or version, file under a category and add your own notes
 - **Needs attention**: recent low reviews nobody answered
 - **What bad reviews mention**: the words that keep coming back, one click from the reviews behind them
 - **Search ranking**: your place for up to 20 keywords per app with the trend and where competitors are

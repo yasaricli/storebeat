@@ -18,12 +18,12 @@ import Styles from "./styles.module.scss";
 // enough to see what the word is about, the rest is in Reviews
 const SHOWN = 5;
 
-// What 1 and 2 star reviews talk about. names: of the apps, not a topic; settings: { days, limit }
-const Topics = ({ reviews, names, settings: { days, limit } }) => {
+// What 1 and 2 star reviews talk about. names: of the apps, not a topic; settings: { days, limit, version }
+const Topics = ({ reviews, names, settings: { days, limit, version } }) => {
   const { t, fmtDate } = useLang();
   // one open at a time
   const group = useId();
-  const bad = reviews.filter((r) => r.score < 3 && Date.now() - new Date(r.date) < days * DAY);
+  const bad = reviews.filter((r) => r.score < 3 && (version === "all" || r.version === version) && Date.now() - new Date(r.date) < days * DAY);
   const topics = topicsOf(bad, names).slice(0, limit);
 
   return (

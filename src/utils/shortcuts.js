@@ -23,6 +23,11 @@ export function averageOf(stores) {
   return total ? stores.reduce((sum, s) => sum + (s.score ?? 0) * s.ratings, 0) / total : null;
 }
 
+const newestFirst = (a, b) => b.localeCompare(a, "en", { numeric: true });
+
+// the versions reviews were written on, newest first
+export const versionsIn = (reviews) => [...new Set(reviews.map((r) => r.version).filter(Boolean))].sort(newestFirst);
+
 // average of written reviews per version, both stores together so there's enough to go on; newest version first
 export function versionsOf(app) {
   const groups = Map.groupBy(
@@ -31,7 +36,7 @@ export function versionsOf(app) {
   );
   return [...groups.values()]
     .map((list) => ({ version: list[0].version, count: list.length, average: meanOf(list) }))
-    .sort((a, b) => b.version.localeCompare(a.version, "en", { numeric: true }));
+    .sort((a, b) => newestFirst(a.version, b.version));
 }
 
 const round = (score) => (score == null ? null : Math.round(score * 100) / 100);

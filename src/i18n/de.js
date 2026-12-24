@@ -9,7 +9,7 @@ const de = {
   refreshing: "Wird aktualisiert…",
   cancel: "Abbrechen",
   close: "Schließen",
-  both: { stores: "Beide Stores", stars: "Alle Sterne" },
+  both: { stores: "Beide Stores", stars: "Alle Sterne", versions: "Alle Versionen" },
   store: "Store",
   stars: "Sterne",
   starCount: (count) => n(count, "1 Stern", `${count} Sterne`),

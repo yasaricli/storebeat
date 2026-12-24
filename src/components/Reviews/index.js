@@ -15,7 +15,7 @@ import useLang from "@/hooks/useLang";
 // Utils
 import { CATEGORIES } from "@/lib/marks";
 import { toCsv } from "@/utils/csv";
-import { fold, STORE_NAMES } from "@/utils/shortcuts";
+import { fold, STORE_NAMES, versionsIn } from "@/utils/shortcuts";
 
 // Styles
 import Styles from "./styles.module.scss";
@@ -34,9 +34,13 @@ const Reviews = ({ reviews, showApp, settings }) => {
   const [query, setQuery] = useState("");
   const [store, setStore] = useState("");
   const [score, setScore] = useState("");
+  const [picked, setPicked] = useState("");
   const [tab, setTab] = useState("all");
   const [pages, setPages] = useState(1);
   const limit = pages * settings.limit;
+  const versions = versionsIn(reviews);
+  // a refresh can push the last review of an old version out
+  const version = versions.includes(picked) ? picked : "";
 
   const storeOptions = [
     { value: "", label: t.both.stores },
@@ -46,6 +50,7 @@ const Reviews = ({ reviews, showApp, settings }) => {
     { value: "", label: t.both.stars },
     ...[5, 4, 3, 2, 1].map((n) => ({ value: String(n), label: t.starCount(n), icon: <Stars score={n} size={14} /> })),
   ];
+  const versionOptions = [{ value: "", label: t.both.versions }, ...versions.map((value) => ({ value, label: value }))];
   const tabs = [
     { key: "all", label: t.reviews.tabAll, has: () => true },
     { key: "none", label: t.reviews.tabNone, Icon: Tag, has: (r) => !r.category },
@@ -56,7 +61,7 @@ const Reviews = ({ reviews, showApp, settings }) => {
   const words = fold(query);
   // the counts on the tabs follow the other filters
   const matching = reviews.filter(
-    (r) => (!store || r.store === store) && (!score || r.score === Number(score)) && (!words || fold([r.title, r.text, r.author, r.version, r.note].join(" ")).includes(words)),
+    (r) => (!store || r.store === store) && (!score || r.score === Number(score)) && (!version || r.version === version) && (!words || fold([r.title, r.text, r.author, r.version, r.note].join(" ")).includes(words)),
   );
   const found = ORDERS[settings.order](matching.filter(tabs.find(({ key }) => key === tab).has));
 
@@ -78,6 +83,7 @@ const Reviews = ({ reviews, showApp, settings }) => {
         </label>
         <Select label={t.store} value={store} options={storeOptions} onChange={setStore} active={!!store} />
         <Select label={t.stars} value={score} options={scoreOptions} onChange={setScore} active={!!score} />
+        {!!versions.length && <Select label={t.panel.version} value={version} options={versionOptions} onChange={setPicked} active={!!version} />}
         <button type="button" className={Styles.download} onClick={download} disabled={!found.length} aria-label={t.reviews.download} title={t.reviews.download}>
           <Download size={17} aria-hidden="true" />
         </button>

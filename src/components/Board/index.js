@@ -15,13 +15,13 @@ import useLayoutStore from "@/store/useLayoutStore";
 
 // Utils
 import { moveBox, orderBoxes } from "@/utils/layout";
-import { settingsOf } from "@/utils/settings";
+import { fieldsOf, settingsOf } from "@/utils/settings";
 
 // Styles
 import Styles from "./styles.module.scss";
 
 // The page's boxes in rows that fill the screen, in the order the user gave them.
-// boxes: [{ id, kind, title, content, wide?, full? }] in the default order; kind: its settings, content: gets their values; wide: twice as wide, full: a row of its own
+// boxes: [{ id, kind, title, content, reviews?, wide?, full? }] in the default order; kind: its settings, content: gets their values; reviews: for the versions to choose from; wide: twice as wide, full: a row of its own
 const Board = ({ page, boxes }) => {
   const { t } = useLang();
   const { orders, editing, setEditing, setOrder, settings, setSettings } = useLayoutStore();
@@ -61,13 +61,20 @@ const Board = ({ page, boxes }) => {
       <div className={Styles.board}>
         {order.map((id, i) => {
           const box = boxes.find((b) => b.id === id);
-          const values = settingsOf(box.kind, settings[`${page}/${id}`]);
+          const saved = settings[`${page}/${id}`];
+          const fields = fieldsOf(box.kind, saved, box.reviews);
+          const values = settingsOf(fields, saved);
+          // the version is in sight, next to the button that opens the others
+          const { version, ...others } = fields;
+          const hasVersions = version?.[1].length > 1;
+          const save = (next) => setSettings(`${page}/${id}`, next);
           return (
             <div
               key={id}
               className={Styles.box}
               data-wide={box.wide || undefined}
               data-full={box.full || undefined}
+              data-versions={hasVersions || undefined}
               data-editing={editing || undefined}
               data-dragged={dragged === id || undefined}
               data-over={(over === id && dragged !== id) || undefined}
@@ -93,7 +100,18 @@ const Board = ({ page, boxes }) => {
                   <Select label={t.layout.position(box.title)} value={String(i)} options={positions} onChange={(index) => setOrder(page, moveBox(order, id, Number(index)))} />
                 </div>
               )}
-              {!editing && <BoxSettings kind={box.kind} title={box.title} values={values} onChange={(next) => setSettings(`${page}/${id}`, next)} />}
+              {!editing && hasVersions && (
+                <div className={Styles.version}>
+                  <Select
+                    label={`${t.panel.version}, ${box.title}`}
+                    value={values.version}
+                    options={version[1].map((value) => ({ value, label: value === "all" ? t.both.versions : value }))}
+                    onChange={(value) => save({ ...values, version: value })}
+                    active={values.version !== "all"}
+                  />
+                </div>
+              )}
+              {!editing && <BoxSettings fields={others} title={box.title} values={values} onChange={(next) => save(next ?? { version: values.version })} />}
               {/* no clicks inside while boxes are being moved */}
               <div className={Styles.content} inert={editing}>
                 {box.content(values)}

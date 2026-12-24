@@ -31,6 +31,10 @@
 // every box in a row is as tall as the tallest
 .content { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; }
 
+// left of the settings button, and the title keeps clear of it
+.version { position: absolute; z-index: 1; top: 11px; right: 54px; }
+.box[data-versions]:not([data-editing]) h2 { padding-right: 178px; }
+
 .box[data-editing] .content { opacity: 0.6; }
 
 .handle {

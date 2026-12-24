@@ -122,12 +122,12 @@ const Home = () => {
       <Board
         page="home"
         boxes={[
-          { id: "attention", kind: "attention", title: t.attention.title, content: (settings) => <Attention reviews={reviews} showApp={apps.length > 1} settings={settings} /> },
+          { id: "attention", kind: "attention", title: t.attention.title, reviews, content: (settings) => <Attention reviews={reviews} showApp={apps.length > 1} settings={settings} /> },
           { id: "changes", kind: "changes", title: t.changes.name, content: (settings) => <Changes apps={apps} settings={settings} /> },
-          { id: "overview", kind: "pulse", title: t.home.overview, wide: true, content: (settings) => <Overview stores={stores} reviews={reviews} settings={settings} /> },
+          { id: "overview", kind: "pulse", title: t.home.overview, reviews, wide: true, content: (settings) => <Overview stores={stores} reviews={reviews} settings={settings} /> },
           ...apps.map((app) => ({ id: `app:${app.id}`, kind: "app", title: identityOf(app).name, content: (settings) => <AppCard app={app} settings={settings} /> })),
           ...apps.map((app) => ({ id: `versions:${app.id}`, kind: "versions", title: [t.versions.title, nameOf(app)].filter(Boolean).join(", "), content: (settings) => <Versions app={app} name={nameOf(app)} settings={settings} /> })),
-          { id: "topics", kind: "topics", title: t.topics.title, content: (settings) => <Topics reviews={reviews} names={stores.map((s) => s.name)} settings={settings} /> },
+          { id: "topics", kind: "topics", title: t.topics.title, reviews, content: (settings) => <Topics reviews={reviews} names={stores.map((s) => s.name)} settings={settings} /> },
           ...apps
             .filter((app) => app.keywords?.length)
             .map((app) => ({ id: `keywords:${app.id}`, kind: "keywords", title: [t.keywords.title, nameOf(app)].filter(Boolean).join(", "), wide: true, content: (settings) => <Keywords app={app} name={nameOf(app)} settings={settings} /> })),

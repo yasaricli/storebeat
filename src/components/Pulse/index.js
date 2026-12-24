@@ -13,12 +13,12 @@ import { DAY } from "@/utils/shortcuts";
 // Styles
 import Styles from "./styles.module.scss";
 
-// Written reviews over time, colored by stars. settings: { chart, period, store }
-const Pulse = ({ reviews, settings: { chart, period, store } }) => {
+// Written reviews over time, colored by stars. settings: { chart, period, store, version }
+const Pulse = ({ reviews, settings: { chart, period, store, version } }) => {
   const { t, fmtDate } = useLang();
   const now = Date.now();
   const since = period === "all" ? 0 : now - period * DAY;
-  const shown = reviews.filter((r) => (store === "all" || r.store === store) && new Date(r.date) >= since);
+  const shown = reviews.filter((r) => (store === "all" || r.store === store) && (version === "all" || r.version === version) && new Date(r.date) >= since);
   if (!shown.length) return <p className={Styles.empty}>{reviews.length ? t.reviews.noMatch : t.pulse.empty}</p>;
 
   // the chosen period, or from the oldest review to today, but at least a week
