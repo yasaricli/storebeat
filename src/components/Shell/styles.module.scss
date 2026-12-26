@@ -1,53 +1,118 @@
-.shell { max-width: 2560px; margin: 0 auto; padding: 0 24px 64px; }
-
-.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0; }
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-
-  // no room for it on small screens, the header would take two rows
-  @media (max-width: 780px) { a + a { display: none; } }
+.shell {
+    max-width: 2560px;
+    margin: 0 auto;
+    padding: 0 24px 64px;
 }
 
-.logo { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 700; letter-spacing: -0.03em; }
+.head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 0;
+}
 
-.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; }
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    // no room for it on small screens, the header would take two rows
+    @media (max-width: 780px) {
+        a + a {
+            display: none;
+        }
+    }
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px;
+}
 
 // everything but "Add app" stays in the background
 .quiet {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 38px;
-  padding: 0 11px;
-  border: 0;
-  border-radius: 12px;
-  background: none;
-  color: var(--text-2);
-  font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 38px;
+    padding: 0 11px;
+    border: 0;
+    border-radius: 12px;
+    background: none;
+    color: var(--text-2);
+    font-size: 14px;
 
-  &:hover, &[aria-pressed="true"] { background: var(--card); color: var(--text); }
+    &:hover,
+    &[aria-pressed='true'] {
+        background: var(--card);
+        color: var(--text);
+    }
 }
 
 .lang {
-  margin-right: 8px;
+    margin-right: 8px;
 
-  select { padding: 0 32px 0 11px; border-color: transparent; background: none; color: var(--text-2); }
-  select:hover, select:open { border-color: transparent; background: var(--card); color: var(--text); }
+    select {
+        padding: 0 32px 0 11px;
+        border-color: transparent;
+        background: none;
+        color: var(--text-2);
+    }
+    select:hover,
+    select:open {
+        border-color: transparent;
+        background: var(--card);
+        color: var(--text);
+    }
 }
 
-.error { margin-bottom: 16px; padding: 12px 16px; border-radius: 12px; background: var(--card); color: var(--danger); }
+.error {
+    margin-bottom: 16px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: var(--card);
+    color: var(--danger);
+}
 
-.loading { padding: 80px 0; color: var(--text-2); text-align: center; }
+.loading {
+    padding: 80px 0;
+    color: var(--text-2);
+    text-align: center;
+}
 
 @media (max-width: 640px) {
-  .shell { padding: 0 16px 48px; }
-  .head { gap: 8px; }
-  .quiet { padding: 0 6px; }
-  .quiet span { display: none; }
-  .lang { margin-right: 0; }
-  // only its plus, so the header stays one row; the text is still there for screen readers
-  .actions > :global(.btnPrimary) { gap: 0; padding: 0 12px; font-size: 0; }
+    .shell {
+        padding: 0 16px 48px;
+    }
+    .head {
+        gap: 8px;
+    }
+    .quiet {
+        padding: 0 6px;
+    }
+    .quiet span {
+        display: none;
+    }
+    .lang {
+        margin-right: 0;
+    }
+    // only its plus, so the header stays one row; the text is still there for screen readers
+    .actions > :global(.btnPrimary) {
+        gap: 0;
+        padding: 0 12px;
+        font-size: 0;
+    }
 }

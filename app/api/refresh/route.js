@@ -1,7 +1,9 @@
-import { refreshAll } from "@/lib/apps";
-import { readApps } from "@/lib/db";
+// Utils
+import { refreshAll } from '@/lib/apps';
+import { readApps } from '@/lib/db';
 
-export async function POST() {
-  await refreshAll();
-  return Response.json(await readApps());
-}
+export const POST = async () => {
+    await refreshAll();
+
+    return Response.json(await readApps());
+};

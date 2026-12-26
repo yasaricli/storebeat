@@ -1,24 +1,30 @@
-import { create } from "zustand";
+import { create } from 'zustand';
 
 // Utils
-import { LANGS, pickLang } from "@/i18n";
+import { LANGS, pickLang } from '@/i18n';
 
-const KEY = "storebeat-lang";
+const KEY = 'storebeat-lang';
 
-// lang is null until the browser tells which one it is, so nothing shows in the wrong language first
+// lang is null until the browser tells which one it is, so nothing shows in the
+// wrong language first
 const useLangStore = create((set) => ({
-  lang: null,
+    lang: null,
 
-  // the language picked earlier, or the browser's
-  detect: () => {
-    const saved = localStorage.getItem(KEY);
-    set({ lang: Object.hasOwn(LANGS, saved ?? "") ? saved : pickLang(navigator.languages) });
-  },
+    // the language picked earlier, or the browser's
+    detect: () => {
+        const saved = localStorage.getItem(KEY);
 
-  setLang: (lang) => {
-    localStorage.setItem(KEY, lang);
-    set({ lang });
-  },
+        set({
+            lang: Object.hasOwn(LANGS, saved ?? '')
+                ? saved
+                : pickLang(navigator.languages),
+        });
+    },
+
+    setLang: (lang) => {
+        localStorage.setItem(KEY, lang);
+        set({ lang });
+    },
 }));
 
 export default useLangStore;
