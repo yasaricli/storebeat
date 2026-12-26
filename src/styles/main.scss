@@ -58,7 +58,7 @@ button { cursor: pointer; }
 img { display: block; }
 :focus-visible { outline: 2px solid var(--ios); outline-offset: 2px; }
 
-.card { padding: 22px; border-radius: var(--radius); background: var(--card); min-width: 0; > h2 { padding-right: 32px; } }
+.card { padding: 22px; border-radius: var(--radius); background: var(--card); min-width: 0; > h2 { padding-right: var(--corner, 32px); } }
 
 // a long list scrolls in its box, or it would stretch every box in its row; on phones each box has its own row
 .cardList {

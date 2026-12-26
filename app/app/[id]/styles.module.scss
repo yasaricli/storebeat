@@ -1,5 +1,5 @@
-// room for the settings button
-.store header { padding-right: 32px; }
+// room for the setting in the corner
+.store header { padding-right: var(--corner, 32px); }
 
 .pulse { display: flex; flex-direction: column; h2 { margin-bottom: 4px; } }
 

@@ -120,6 +120,8 @@ const tr = {
     other: "Diğer",
   },
 
+  share: { title: "Yorumu paylaş", download: "Resmi indir" },
+
   reviews: {
     download: "CSV olarak indir",
     columns: ["Tarih", "Mağaza", "Uygulama", "Sürüm", "Yıldız", "Başlık", "Yorum", "Yazan", "Cevap", "Kategori", "Not"],
@@ -148,7 +150,7 @@ const tr = {
 
   versions: {
     title: "Sürüme göre yorumlar",
-    hint: (enough) => `İki mağazadaki yazılı yorumların ortalaması, bu yüzden mağaza puanından farklıdır. Soluk satırlarda ${enough} yorumdan az var.`,
+    hint: (enough) => `İki mağazadaki yazılı yorumların ortalaması, bu yüzden mağaza puanından farklıdır. Soluk satırlarda ${enough} yorumdan az var. Okumak için satıra tıkla.`,
     empty: "Henüz sürümü belli olan yorum yok.",
   },
 
@@ -242,7 +244,7 @@ const tr = {
 
   goal: {
     title: "Puan hedefi",
-    hint: (target) => `${target} puana ulaşmak için üst üste kaç tane 5 yıldız gerektiği. Hedefi bu kutunun ayarlarından değiştirebilirsin.`,
+    hint: (target) => `${target} puana ulaşmak için üst üste kaç tane 5 yıldız gerektiği. Hedefi sağ üstten değiştirebilirsin.`,
     now: (score) => `şu an ${score}`,
     needed: (_count, text) => `${text} tane 5 yıldız`,
     reached: "Ulaşıldı",

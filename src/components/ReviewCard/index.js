@@ -4,6 +4,7 @@ import { Bug, CreditCard, Gauge, Heart, LifeBuoy, Lightbulb, MessageCircle, Penc
 // Components
 import LongText from "@/components/LongText";
 import Select from "@/components/Select";
+import ShareReview from "@/components/ShareReview";
 import Stars from "@/components/Stars";
 import StoreIcon from "@/components/StoreIcon";
 
@@ -52,6 +53,7 @@ const ReviewCard = ({ review: r, showApp, lines = 6 }) => {
         <StoreIcon store={r.store} />
         <Stars score={r.score} />
         <time dateTime={r.date}>{fmtDate(r.date)}</time>
+        <ShareReview review={r} />
       </div>
 
       {r.title && <h3>{r.title}</h3>}

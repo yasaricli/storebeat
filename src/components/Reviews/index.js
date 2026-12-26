@@ -8,6 +8,7 @@ import ReviewCard, { CATEGORY_ICONS } from "@/components/ReviewCard";
 import Select from "@/components/Select";
 import Stars from "@/components/Stars";
 import StoreIcon from "@/components/StoreIcon";
+import Tabs from "@/components/Tabs";
 
 // Hooks
 import useLang from "@/hooks/useLang";
@@ -89,14 +90,7 @@ const Reviews = ({ reviews, showApp, settings }) => {
         </button>
       </header>
 
-      <div className={Styles.tabs} role="group" aria-label={t.reviews.category}>
-        {tabs.map(({ key, label, Icon, has }) => (
-          <button key={key} type="button" aria-pressed={tab === key} onClick={() => setTab(key)}>
-            {Icon && <Icon size={15} aria-hidden="true" />}
-            {label} <span>{matching.filter(has).length}</span>
-          </button>
-        ))}
-      </div>
+      <Tabs label={t.reviews.category} value={tab} options={tabs.map(({ key, label, Icon, has }) => ({ value: key, label, Icon, count: matching.filter(has).length }))} onChange={setTab} wrap />
 
       {!found.length && <p className={Styles.empty}>{reviews.length ? t.reviews.noMatch : t.reviews.empty}</p>}
 

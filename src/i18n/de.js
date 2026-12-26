@@ -122,6 +122,8 @@ const de = {
     other: "Sonstiges",
   },
 
+  share: { title: "Rezension teilen", download: "Bild herunterladen" },
+
   reviews: {
     download: "Als CSV herunterladen",
     columns: ["Datum", "Store", "App", "Version", "Sterne", "Titel", "Rezension", "Autor", "Antwort", "Kategorie", "Notiz"],
@@ -150,7 +152,7 @@ const de = {
 
   versions: {
     title: "Rezensionen nach Version",
-    hint: (enough) => `Durchschnitt der Rezensionen aus beiden Stores, daher anders als die Store-Bewertung. Blasse Zeilen haben weniger als ${enough} Rezensionen.`,
+    hint: (enough) => `Durchschnitt der Rezensionen aus beiden Stores, daher anders als die Store-Bewertung. Blasse Zeilen haben weniger als ${enough} Rezensionen. Zum Lesen auf eine Zeile klicken.`,
     empty: "Noch keine Rezensionen mit Version.",
   },
 
@@ -244,7 +246,7 @@ const de = {
 
   goal: {
     title: "Bewertungsziel",
-    hint: (target) => `So viele Bewertungen mit 5 Sternen in Folge braucht es bis ${target}. Ein anderes Ziel wählst du in den Einstellungen dieser Box.`,
+    hint: (target) => `So viele Bewertungen mit 5 Sternen in Folge braucht es bis ${target}. Ein anderes Ziel wählst du oben rechts.`,
     now: (score) => `jetzt ${score}`,
     needed: (count, text) => `${text} ${n(count, "Bewertung", "Bewertungen")} mit 5 Sternen`,
     reached: "Erreicht",

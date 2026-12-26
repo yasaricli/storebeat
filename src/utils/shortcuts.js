@@ -19,7 +19,7 @@ const categoryOf = (r) => (r.category !== undefined ? { category: r.category } :
 // every review of the given apps in one list, newest first
 export const reviewsOf = (apps) =>
   apps
-    .flatMap((app) => storesOf(app).flatMap((s) => s.reviews.map((r) => ({ ...r, ...categoryOf(r), store: s.key, appId: app.id, app: identityOf(app).name }))))
+    .flatMap((app) => storesOf(app).flatMap((s) => s.reviews.map((r) => ({ ...r, ...categoryOf(r), store: s.key, appId: app.id, app: identityOf(app).name, icon: identityOf(app).icon }))))
     .sort((a, b) => b.date.localeCompare(a.date));
 
 // average weighted by how many people rated on each store; null without ratings
@@ -36,14 +36,14 @@ const newestFirst = (a, b) => b.localeCompare(a, "en", { numeric: true });
 // the versions reviews were written on, newest first
 export const versionsIn = (reviews) => [...new Set(reviews.map((r) => r.version).filter(Boolean))].sort(newestFirst);
 
-// average of written reviews per version, both stores together so there's enough to go on; newest version first
+// the written reviews per version with their average, both stores together so there's enough to go on; newest version first
 export function versionsOf(app) {
   const groups = Map.groupBy(
     reviewsOf([app]).filter((r) => r.version),
     (r) => r.version,
   );
   return [...groups.values()]
-    .map((list) => ({ version: list[0].version, count: list.length, average: meanOf(list) }))
+    .map((list) => ({ version: list[0].version, count: list.length, average: meanOf(list), reviews: list }))
     .sort((a, b) => newestFirst(a.version, b.version));
 }
 

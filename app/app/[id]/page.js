@@ -103,18 +103,19 @@ const AppPage = () => {
             title: t.pulse.title,
             reviews,
             wide: true,
-            content: (settings) => (
+            content: (settings, tabs) => (
               <section className={`card ${Styles.pulse}`}>
                 <h2>{t.pulse.title}</h2>
+                {tabs}
                 <Pulse reviews={reviews} settings={settings} />
               </section>
             ),
           },
           { id: "keywords", kind: "keywords", title: t.keywords.title, wide: true, content: (settings) => <Keywords app={app} settings={settings} /> },
-          { id: "complaints", kind: "complaints", title: t.complaints.title, reviews, content: (settings) => <Complaints reviews={reviews} settings={settings} /> },
+          { id: "complaints", kind: "complaints", title: t.complaints.title, reviews, content: (settings, tabs) => <Complaints reviews={reviews} tabs={tabs} settings={settings} /> },
           { id: "release", kind: "release", title: t.release.title, content: (settings) => <Release app={app} settings={settings} /> },
           { id: "goal", kind: "goal", title: t.goal.title, content: (settings) => <Goal stores={stores} settings={settings} /> },
-          { id: "topics", kind: "topics", title: t.topics.title, reviews, content: (settings) => <Topics reviews={reviews} names={stores.map((s) => s.name)} settings={settings} /> },
+          { id: "topics", kind: "topics", title: t.topics.title, reviews, content: (settings, tabs) => <Topics reviews={reviews} names={stores.map((s) => s.name)} tabs={tabs} settings={settings} /> },
           ...(app.countries?.length ? [{ id: "countries", kind: "countries", title: t.countries.title, content: (settings) => <Countries countries={app.countries} settings={settings} /> }] : []),
           { id: "versions", kind: "versions", title: t.versions.title, content: (settings) => <Versions app={app} settings={settings} /> },
           { id: "history", kind: "history", title: t.history.title, wide: true, content: (settings) => <History stores={stores} settings={settings} /> },

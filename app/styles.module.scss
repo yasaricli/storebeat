@@ -27,8 +27,8 @@
   align-items: center;
   gap: 14px;
   margin-bottom: 24px;
-  // the settings button
-  padding-right: 32px;
+  // the setting in the corner
+  padding-right: var(--corner, 32px);
 
   img { border-radius: 13px; }
   span { flex: 1; min-width: 0; }

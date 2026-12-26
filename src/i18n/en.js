@@ -122,6 +122,8 @@ const en = {
     other: "Other",
   },
 
+  share: { title: "Share review", download: "Download picture" },
+
   reviews: {
     download: "Download as CSV",
     columns: ["Date", "Store", "App", "Version", "Stars", "Title", "Review", "Author", "Reply", "Category", "Note"],
@@ -150,7 +152,7 @@ const en = {
 
   versions: {
     title: "Reviews by version",
-    hint: (enough) => `Average of written reviews on both stores, so it differs from the store rating. Faded rows have fewer than ${enough} reviews.`,
+    hint: (enough) => `Average of written reviews on both stores, so it differs from the store rating. Faded rows have fewer than ${enough} reviews. Click a row to read them.`,
     empty: "No reviews with a version yet.",
   },
 
@@ -244,7 +246,7 @@ const en = {
 
   goal: {
     title: "Rating goal",
-    hint: (target) => `How many 5 star ratings in a row it takes to reach ${target}. Pick another goal in the settings of this box.`,
+    hint: (target) => `How many 5 star ratings in a row it takes to reach ${target}. Pick another goal in the top right corner.`,
     now: (score) => `now ${score}`,
     needed: (count, text) => `${text} ${n(count, "rating", "ratings")} of 5 stars`,
     reached: "Reached",

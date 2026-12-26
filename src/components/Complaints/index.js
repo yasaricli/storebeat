@@ -52,8 +52,8 @@ const Complaint = ({ complaint: { category, reviews, before }, total, group, sho
   );
 };
 
-// 1 and 2 star reviews per category, next to the period before. settings: { days, store, version }
-const Complaints = ({ reviews, showApp, settings: { days, store, version } }) => {
+// 1 and 2 star reviews per category, next to the period before. tabs: picks the version; settings: { days, store, version }
+const Complaints = ({ reviews, showApp, tabs, settings: { days, store, version } }) => {
   const { t } = useLang();
   // one open at a time
   const group = useId();
@@ -67,6 +67,7 @@ const Complaints = ({ reviews, showApp, settings: { days, store, version } }) =>
       <p className={Styles.hint}>
         {t.complaints.hint(days, total)} {!!total && (complaints[0].before === null ? t.complaints.notCompared(days) : t.complaints.compared(days))}
       </p>
+      {tabs}
       {!total && <p>{t.complaints.empty}</p>}
       <ul className={`cardList ${Styles.list}`} data-moved>
         {complaints.map((c) => (

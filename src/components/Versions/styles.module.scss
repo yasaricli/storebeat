@@ -3,11 +3,12 @@
 .list {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto auto;
-  gap: 12px 14px;
+  gap: 0 14px;
   font-size: 14px;
   font-variant-numeric: tabular-nums;
 
-  li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; }
+  li, button { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; }
+  button { padding: 6px 0; border: 0; background: none; text-align: left; &:hover .version { text-decoration: underline; text-underline-offset: 3px; } }
   li[data-few] { opacity: 0.55; }
   small { color: var(--text-2); font-size: 13px; text-align: right; }
 }

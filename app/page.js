@@ -70,7 +70,7 @@ const AppCard = ({ app, settings }) => {
   );
 };
 
-const Overview = ({ stores, reviews, settings }) => {
+const Overview = ({ stores, reviews, tabs, settings }) => {
   const { t, fmtNumber, fmtScore } = useLang();
 
   return (
@@ -83,6 +83,7 @@ const Overview = ({ stores, reviews, settings }) => {
       </dl>
       <div className={Styles.pulse}>
         <h2>{t.pulse.title}</h2>
+        {tabs}
         <Pulse reviews={reviews} settings={settings} />
       </div>
     </section>
@@ -125,15 +126,15 @@ const Home = () => {
       <Board
         page="home"
         boxes={[
-          { id: "attention", kind: "attention", title: t.attention.title, reviews, content: (settings) => <Attention reviews={reviews} showApp={apps.length > 1} settings={settings} /> },
+          { id: "attention", kind: "attention", title: t.attention.title, reviews, content: (settings, tabs) => <Attention reviews={reviews} showApp={apps.length > 1} tabs={tabs} settings={settings} /> },
           { id: "changes", kind: "changes", title: t.changes.name, content: (settings) => <Changes apps={apps} settings={settings} /> },
-          { id: "overview", kind: "pulse", title: t.home.overview, reviews, wide: true, content: (settings) => <Overview stores={stores} reviews={reviews} settings={settings} /> },
+          { id: "overview", kind: "pulse", title: t.home.overview, reviews, wide: true, content: (settings, tabs) => <Overview stores={stores} reviews={reviews} tabs={tabs} settings={settings} /> },
           ...apps.map((app) => ({ id: `app:${app.id}`, kind: "app", title: identityOf(app).name, content: (settings) => <AppCard app={app} settings={settings} /> })),
           ...apps.map((app) => ({ id: `versions:${app.id}`, kind: "versions", title: [t.versions.title, nameOf(app)].filter(Boolean).join(", "), content: (settings) => <Versions app={app} name={nameOf(app)} settings={settings} /> })),
-          { id: "complaints", kind: "complaints", title: t.complaints.title, reviews, content: (settings) => <Complaints reviews={reviews} showApp={apps.length > 1} settings={settings} /> },
+          { id: "complaints", kind: "complaints", title: t.complaints.title, reviews, content: (settings, tabs) => <Complaints reviews={reviews} showApp={apps.length > 1} tabs={tabs} settings={settings} /> },
           ...apps.map((app) => ({ id: `release:${app.id}`, kind: "release", title: [t.release.title, nameOf(app)].filter(Boolean).join(", "), content: (settings) => <Release app={app} name={nameOf(app)} settings={settings} /> })),
           ...apps.map((app) => ({ id: `goal:${app.id}`, kind: "goal", title: [t.goal.title, nameOf(app)].filter(Boolean).join(", "), content: (settings) => <Goal stores={storesOf(app)} name={nameOf(app)} settings={settings} /> })),
-          { id: "topics", kind: "topics", title: t.topics.title, reviews, content: (settings) => <Topics reviews={reviews} names={stores.map((s) => s.name)} settings={settings} /> },
+          { id: "topics", kind: "topics", title: t.topics.title, reviews, content: (settings, tabs) => <Topics reviews={reviews} names={stores.map((s) => s.name)} tabs={tabs} settings={settings} /> },
           ...apps
             .filter((app) => app.keywords?.length)
             .map((app) => ({ id: `keywords:${app.id}`, kind: "keywords", title: [t.keywords.title, nameOf(app)].filter(Boolean).join(", "), wide: true, content: (settings) => <Keywords app={app} name={nameOf(app)} settings={settings} /> })),

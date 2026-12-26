@@ -1,0 +1,38 @@
+.tabs {
+  position: relative;
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+  // room for focus outlines, which scrolling would cut off
+  margin: -4px -4px 10px;
+  padding: 4px;
+  overflow-x: auto;
+
+  h2 + & { margin-top: 4px; }
+
+  scrollbar-width: thin;
+  scrollbar-color: var(--axis) transparent;
+
+  button {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 7px;
+    height: 34px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--text-2);
+    font-size: 14px;
+    font-weight: 550;
+    white-space: nowrap;
+
+    span { font-weight: 500; font-variant-numeric: tabular-nums; opacity: 0.75; }
+    &:hover { background: var(--sunken); color: var(--text); }
+    &[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+  }
+
+  @media (min-width: 641px) { &[data-wrap] { flex-wrap: wrap; } }
+  @media (max-width: 640px) { scrollbar-width: none; }
+}
