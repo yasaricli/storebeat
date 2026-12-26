@@ -13,6 +13,8 @@ Ratings, reviews and releases of your apps on the App Store and Google Play, on 
 - **Both stores together**: rating, stars breakdown, version, release dates, size and installs
 - **Review pulse**: every written review on a timeline, colored by stars and one click from its text, or as columns
 - **Reviews you can work with**: search, filter by store, stars or version, add your own notes. Each one gets a category from its words, which you can correct
+- **Share a review**: any review as a picture to download, with its stars, author, date, version and store
+- **Version by version**: the average of the reviews for each version, one click from the reviews themselves
 - **Needs attention**: recent low reviews nobody answered
 - **What people complain about**: low reviews by category, next to the period before
 - **Version report card**: the newest version next to the one before, with rating, complaints and category place
@@ -29,6 +31,8 @@ Ratings, reviews and releases of your apps on the App Store and Google Play, on 
 - English, Turkish and German; light, dark or the system's theme
 
 ![Reviews with categories and a note](docs/reviews.png)
+
+![A review as a picture to download](docs/share.png)
 
 ![The apps around yours in the category, with their ratings](docs/category.png)
 
