@@ -3,6 +3,7 @@ import { Download } from 'lucide-react';
 
 // Components
 import Modal from '@/components/Modal';
+import Scroll from '@/components/Scroll';
 import StoreIcon from '@/components/StoreIcon';
 
 // Hooks
@@ -91,7 +92,7 @@ const ShareDialog = ({ review, onClose }) => {
             <span ref={logoRef} hidden>
                 <StoreIcon store={review.store} />
             </span>
-            <div className={Styles.preview}>
+            <Scroll className={Styles.preview}>
                 <canvas
                     ref={canvasRef}
                     role="img"
@@ -106,7 +107,7 @@ const ShareDialog = ({ review, onClose }) => {
                         .filter(Boolean)
                         .join('. ')}
                 />
-            </div>
+            </Scroll>
             <div className={Dialog.foot}>
                 <button
                     type="button"

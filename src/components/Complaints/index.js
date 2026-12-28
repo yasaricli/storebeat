@@ -1,5 +1,8 @@
 import { useId } from 'react';
 
+// Components
+import Scroll from '@/components/Scroll';
+
 // Partials
 import Complaint from './partials/Complaint';
 
@@ -46,17 +49,19 @@ const Complaints = ({
             </p>
             {tabs}
             {!total && <p>{t.complaints.empty}</p>}
-            <ul className={`cardList ${Styles.list}`} data-moved>
-                {complaints.map((complaint) => (
-                    <Complaint
-                        key={complaint.category}
-                        complaint={complaint}
-                        total={total}
-                        group={group}
-                        showApp={showApp}
-                    />
-                ))}
-            </ul>
+            <Scroll className="cardList">
+                <ul className={Styles.list} data-moved>
+                    {complaints.map((complaint) => (
+                        <Complaint
+                            key={complaint.category}
+                            complaint={complaint}
+                            total={total}
+                            group={group}
+                            showApp={showApp}
+                        />
+                    ))}
+                </ul>
+            </Scroll>
         </section>
     );
 };

@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 // Components
 import ReviewsDialog from '@/components/ReviewsDialog';
+import Scroll from '@/components/Scroll';
 
 // Hooks
 import useLang from '@/hooks/useLang';
@@ -31,34 +32,36 @@ const Versions = ({ app, name, settings: { limit, few } }) => {
             </h2>
             <p className={Styles.hint}>{t.versions.hint(ENOUGH)}</p>
             {!versions.length && <p>{t.versions.empty}</p>}
-            <ul className={`cardList ${Styles.list}`}>
-                {versions.map((item) => (
-                    <li
-                        key={item.version}
-                        data-few={item.count < ENOUGH || undefined}
-                    >
-                        <button
-                            type="button"
-                            onClick={() => setOpenedVersion(item.version)}
+            <Scroll className="cardList">
+                <ul className={Styles.list}>
+                    {versions.map((item) => (
+                        <li
+                            key={item.version}
+                            data-few={item.count < ENOUGH || undefined}
                         >
-                            <span className={Styles.version}>
-                                {item.version}
-                            </span>
-                            <span className={Styles.track}>
-                                <i
-                                    style={{
-                                        width: `${(item.average / 5) * 100}%`,
-                                    }}
-                                />
-                            </span>
-                            <b>{formatScore(item.average)}</b>
-                            <small>
-                                {t.reviewCount(item.count, item.count)}
-                            </small>
-                        </button>
-                    </li>
-                ))}
-            </ul>
+                            <button
+                                type="button"
+                                onClick={() => setOpenedVersion(item.version)}
+                            >
+                                <span className={Styles.version}>
+                                    {item.version}
+                                </span>
+                                <span className={Styles.track}>
+                                    <i
+                                        style={{
+                                            width: `${(item.average / 5) * 100}%`,
+                                        }}
+                                    />
+                                </span>
+                                <b>{formatScore(item.average)}</b>
+                                <small>
+                                    {t.reviewCount(item.count, item.count)}
+                                </small>
+                            </button>
+                        </li>
+                    ))}
+                </ul>
+            </Scroll>
             {openedItem && (
                 <ReviewsDialog
                     title={`${t.panel.version} ${openedItem.version}`}

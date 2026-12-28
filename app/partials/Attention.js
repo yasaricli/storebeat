@@ -1,5 +1,6 @@
 // Components
 import LongText from '@/components/LongText';
+import Scroll from '@/components/Scroll';
 import ShareReview from '@/components/ShareReview';
 import Stars from '@/components/Stars';
 import StoreIcon from '@/components/StoreIcon';
@@ -52,39 +53,41 @@ const Attention = ({
             {!found.length && (
                 <p>{good ? t.reviews.noMatch : t.attention.none}</p>
             )}
-            <ul className={`cardList ${Styles.rows}`}>
-                {found.slice(0, limit).map((review) => (
-                    <li key={review.store + review.id}>
-                        <div className={Styles.meta}>
-                            <StoreIcon store={review.store} size={14} />
-                            <Stars score={review.score} size={14} />
-                            {review.store === 'android' && !good && (
-                                <span className={Styles.tag}>
-                                    {t.attention.noReply}
-                                </span>
-                            )}
-                            <time dateTime={review.date}>
-                                {formatDate(review.date)}
-                            </time>
-                            <ShareReview review={review} />
-                        </div>
-                        <LongText lines={3}>
-                            {[review.title, review.text]
-                                .filter(Boolean)
-                                .join('. ')}
-                        </LongText>
-                        <small>
-                            {[
-                                review.author,
-                                showApp && review.app,
-                                review.version && `v${review.version}`,
-                            ]
-                                .filter(Boolean)
-                                .join(', ')}
-                        </small>
-                    </li>
-                ))}
-            </ul>
+            <Scroll className="cardList">
+                <ul className={Styles.rows}>
+                    {found.slice(0, limit).map((review) => (
+                        <li key={review.store + review.id}>
+                            <div className={Styles.meta}>
+                                <StoreIcon store={review.store} size={14} />
+                                <Stars score={review.score} size={14} />
+                                {review.store === 'android' && !good && (
+                                    <span className={Styles.tag}>
+                                        {t.attention.noReply}
+                                    </span>
+                                )}
+                                <time dateTime={review.date}>
+                                    {formatDate(review.date)}
+                                </time>
+                                <ShareReview review={review} />
+                            </div>
+                            <LongText lines={3}>
+                                {[review.title, review.text]
+                                    .filter(Boolean)
+                                    .join('. ')}
+                            </LongText>
+                            <small>
+                                {[
+                                    review.author,
+                                    showApp && review.app,
+                                    review.version && `v${review.version}`,
+                                ]
+                                    .filter(Boolean)
+                                    .join(', ')}
+                            </small>
+                        </li>
+                    ))}
+                </ul>
+            </Scroll>
             {found.length > limit && (
                 <p className={Styles.hint}>
                     {t.attention.more(found.length - limit)}

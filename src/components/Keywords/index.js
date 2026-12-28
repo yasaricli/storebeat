@@ -5,6 +5,7 @@ import { X } from 'lucide-react';
 // Components
 import ConfirmDialog from '@/components/ConfirmDialog';
 import Rank from '@/components/Rank';
+import Scroll from '@/components/Scroll';
 import StoreIcon from '@/components/StoreIcon';
 
 // Partials
@@ -76,7 +77,7 @@ const Keywords = ({ app, name, settings }) => {
             </ul>
 
             {!!keywords.length && (
-                <div className={Styles.scroll}>
+                <Scroll className={Styles.scroll}>
                     <table>
                         <thead>
                             <tr>
@@ -165,7 +166,7 @@ const Keywords = ({ app, name, settings }) => {
                             ))}
                         </tbody>
                     </table>
-                </div>
+                </Scroll>
             )}
 
             <AddKeyword appId={app.id} />

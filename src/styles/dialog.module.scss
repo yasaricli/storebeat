@@ -11,6 +11,11 @@
     }
 }
 
+// a tall dialog scrolls in here, a little shorter than the window
+.scroll {
+    max-height: calc(100dvh - 40px);
+}
+
 .sheet {
     display: flex;
     flex-direction: column;

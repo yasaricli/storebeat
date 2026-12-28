@@ -1,6 +1,9 @@
 import { useEffect, useId, useRef } from 'react';
 import { X } from 'lucide-react';
 
+// Components
+import Scroll from '@/components/Scroll';
+
 // Hooks
 import useLang from '@/hooks/useLang';
 
@@ -35,20 +38,22 @@ const Modal = ({ title, onClose, children }) => {
             onClose={handleClose}
             onClick={handleBackdropClick}
         >
-            <div className={Styles.sheet}>
-                <header>
-                    <h2 id={titleId}>{title}</h2>
-                    <button
-                        type="button"
-                        className={Styles.close}
-                        onClick={() => dialogRef.current.close()}
-                        aria-label={t.close}
-                    >
-                        <X size={20} aria-hidden="true" />
-                    </button>
-                </header>
-                {children}
-            </div>
+            <Scroll className={Styles.scroll}>
+                <div className={Styles.sheet}>
+                    <header>
+                        <h2 id={titleId}>{title}</h2>
+                        <button
+                            type="button"
+                            className={Styles.close}
+                            onClick={() => dialogRef.current.close()}
+                            aria-label={t.close}
+                        >
+                            <X size={20} aria-hidden="true" />
+                        </button>
+                    </header>
+                    {children}
+                </div>
+            </Scroll>
         </dialog>
     );
 };

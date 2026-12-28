@@ -124,15 +124,25 @@ img {
 
 // a long list scrolls in its box, or it would stretch every box in its row; on phones each box has its own row
 .cardList {
+    // room for focus outlines and the scrollbar
+    margin-inline: -10px;
+    padding-inline: 10px;
+
     @media (min-width: 860px) {
         max-height: 380px;
-        // room for focus outlines and the scrollbar
-        margin-inline: -10px;
-        padding-inline: 10px;
-        overflow-y: auto;
-        scrollbar-width: thin;
-        scrollbar-color: var(--axis) transparent;
     }
+}
+
+// the scrollbars of the Scroll component; two classes, because the package's own styles load later
+.os-scrollbar.os-theme-storebeat {
+    --os-size: 8px;
+    --os-padding-perpendicular: 2px;
+    --os-padding-axis: 2px;
+    --os-handle-border-radius: 8px;
+    --os-handle-interactive-area-offset: 4px;
+    --os-handle-bg: var(--axis);
+    --os-handle-bg-hover: var(--text-2);
+    --os-handle-bg-active: var(--text-2);
 }
 
 .btn {

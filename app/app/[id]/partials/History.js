@@ -1,4 +1,5 @@
 // Components
+import Scroll from '@/components/Scroll';
 import StoreIcon from '@/components/StoreIcon';
 
 // Partials
@@ -50,7 +51,7 @@ const History = ({ stores, settings: { store } }) => {
         <section className="card">
             <h2>{t.history.title}</h2>
             <p className={Styles.hint}>{t.history.hint}</p>
-            <div className={Styles.scroll}>
+            <Scroll className={Styles.scroll}>
                 <table>
                     <thead>
                         <tr>
@@ -94,7 +95,7 @@ const History = ({ stores, settings: { store } }) => {
                         ))}
                     </tbody>
                 </table>
-            </div>
+            </Scroll>
         </section>
     );
 };

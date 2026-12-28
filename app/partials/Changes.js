@@ -1,4 +1,5 @@
 // Components
+import Scroll from '@/components/Scroll';
 import StoreIcon from '@/components/StoreIcon';
 
 // Partials
@@ -28,53 +29,57 @@ const Changes = ({ apps, settings: { days } }) => {
         <section className="card">
             <h2>{t.changes.title(Number(days))}</h2>
             <p className={Styles.hint}>{t.changes.hint}</p>
-            <ul className={`cardList ${Styles.rows}`}>
-                {rows.map((row) => (
-                    <li key={row.link.id} className={Styles.change}>
-                        <StoreIcon store={row.key} />
-                        <div>
-                            {apps.length > 1 && <b>{row.app}</b>}
-                            {row.released && (
+            <Scroll className="cardList">
+                <ul className={Styles.rows}>
+                    {rows.map((row) => (
+                        <li key={row.link.id} className={Styles.change}>
+                            <StoreIcon store={row.key} />
+                            <div>
+                                {apps.length > 1 && <b>{row.app}</b>}
+                                {row.released && (
+                                    <p>
+                                        {t.changes.released(
+                                            row.version,
+                                            formatDate(row.updatedAt)
+                                        )}
+                                    </p>
+                                )}
+                                <Written reviews={row.reviews} days={days} />
+                                {row.listing.map((field, index) => (
+                                    <p key={index}>
+                                        {t.history.listing[field]}
+                                    </p>
+                                ))}
+                                {/* nothing to say: an empty paragraph takes no room */}
                                 <p>
-                                    {t.changes.released(
-                                        row.version,
-                                        formatDate(row.updatedAt)
-                                    )}
+                                    {[
+                                        !!row.ratingsAdded &&
+                                            t.changes.ratings(
+                                                formatSigned(row.ratingsAdded)
+                                            ),
+                                        row.scoreFrom !== row.scoreTo &&
+                                            t.changes.score(
+                                                formatScore(row.scoreFrom, 2),
+                                                formatScore(row.scoreTo, 2)
+                                            ),
+                                    ]
+                                        .filter(Boolean)
+                                        .join('. ')}
                                 </p>
-                            )}
-                            <Written reviews={row.reviews} days={days} />
-                            {row.listing.map((field, index) => (
-                                <p key={index}>{t.history.listing[field]}</p>
-                            ))}
-                            {/* nothing to say: an empty paragraph takes no room */}
-                            <p>
-                                {[
-                                    !!row.ratingsAdded &&
-                                        t.changes.ratings(
-                                            formatSigned(row.ratingsAdded)
-                                        ),
-                                    row.scoreFrom !== row.scoreTo &&
-                                        t.changes.score(
-                                            formatScore(row.scoreFrom, 2),
-                                            formatScore(row.scoreTo, 2)
-                                        ),
-                                ]
-                                    .filter(Boolean)
-                                    .join('. ')}
-                            </p>
-                            {/* until that many days have passed, ratings are compared with the day tracking started */}
-                            {Date.now() - new Date(row.history[0].date) <
-                                days * DAY && (
-                                <small>
-                                    {t.changes.since(
-                                        formatDate(row.history[0].date)
-                                    )}
-                                </small>
-                            )}
-                        </div>
-                    </li>
-                ))}
-            </ul>
+                                {/* until that many days have passed, ratings are compared with the day tracking started */}
+                                {Date.now() - new Date(row.history[0].date) <
+                                    days * DAY && (
+                                    <small>
+                                        {t.changes.since(
+                                            formatDate(row.history[0].date)
+                                        )}
+                                    </small>
+                                )}
+                            </div>
+                        </li>
+                    ))}
+                </ul>
+            </Scroll>
         </section>
     );
 };

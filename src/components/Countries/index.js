@@ -1,3 +1,6 @@
+// Components
+import Scroll from '@/components/Scroll';
+
 // Hooks
 import useLang from '@/hooks/useLang';
 
@@ -13,25 +16,29 @@ const Countries = ({ countries, settings: { limit } }) => {
         <section className="card">
             <h2>{t.countries.title}</h2>
             <p className={Styles.hint}>{t.countries.hint}</p>
-            <ul className={`cardList ${Styles.list}`}>
-                {countries
-                    .toSorted((a, b) => b.ratings - a.ratings)
-                    .slice(0, limit)
-                    .map((item) => (
-                        <li key={item.country}>
-                            <span>{names.of(item.country.toUpperCase())}</span>
-                            <span className={Styles.track}>
-                                <i
-                                    style={{
-                                        width: `${(item.score / 5) * 100}%`,
-                                    }}
-                                />
-                            </span>
-                            <b>{formatScore(item.score)}</b>
-                            <small>{formatNumber(item.ratings)}</small>
-                        </li>
-                    ))}
-            </ul>
+            <Scroll className="cardList">
+                <ul className={Styles.list}>
+                    {countries
+                        .toSorted((a, b) => b.ratings - a.ratings)
+                        .slice(0, limit)
+                        .map((item) => (
+                            <li key={item.country}>
+                                <span>
+                                    {names.of(item.country.toUpperCase())}
+                                </span>
+                                <span className={Styles.track}>
+                                    <i
+                                        style={{
+                                            width: `${(item.score / 5) * 100}%`,
+                                        }}
+                                    />
+                                </span>
+                                <b>{formatScore(item.score)}</b>
+                                <small>{formatNumber(item.ratings)}</small>
+                            </li>
+                        ))}
+                </ul>
+            </Scroll>
         </section>
     );
 };

@@ -6,6 +6,7 @@ import { ChevronRight } from 'lucide-react';
 // Components
 import Modal from '@/components/Modal';
 import Rank from '@/components/Rank';
+import Scroll from '@/components/Scroll';
 import StoreIcon from '@/components/StoreIcon';
 
 // Hooks
@@ -101,51 +102,56 @@ const Chart = ({ appId, store }) => {
                             </p>
                         )}
                     {!!chart.length && (
-                        <ol className={Styles.list}>
-                            {chart.map((item) => (
-                                <li
-                                    key={item.id}
-                                    ref={
-                                        item.id === store.link.id
-                                            ? ownRef
-                                            : undefined
-                                    }
-                                    data-own={
-                                        item.id === store.link.id || undefined
-                                    }
-                                >
-                                    <a
-                                        href={item.url}
-                                        target="_blank"
-                                        rel="noreferrer"
+                        <Scroll className={Styles.list}>
+                            <ol>
+                                {chart.map((item) => (
+                                    <li
+                                        key={item.id}
+                                        ref={
+                                            item.id === store.link.id
+                                                ? ownRef
+                                                : undefined
+                                        }
+                                        data-own={
+                                            item.id === store.link.id ||
+                                            undefined
+                                        }
                                     >
-                                        <b>{item.rank}</b>
-                                        <img
-                                            src={item.icon}
-                                            alt=""
-                                            width={40}
-                                            height={40}
-                                            loading="lazy"
-                                        />
-                                        <span>
-                                            {item.name}
-                                            <small>
-                                                {[
-                                                    getTrackedLabel(item.id),
-                                                    item.developer,
-                                                ]
-                                                    .filter(Boolean)
-                                                    .join(', ')}
-                                            </small>
-                                        </span>
-                                        <span className={Styles.score}>
-                                            {formatScore(item.score)}{' '}
-                                            <i aria-hidden="true">★</i>
-                                        </span>
-                                    </a>
-                                </li>
-                            ))}
-                        </ol>
+                                        <a
+                                            href={item.url}
+                                            target="_blank"
+                                            rel="noreferrer"
+                                        >
+                                            <b>{item.rank}</b>
+                                            <img
+                                                src={item.icon}
+                                                alt=""
+                                                width={40}
+                                                height={40}
+                                                loading="lazy"
+                                            />
+                                            <span>
+                                                {item.name}
+                                                <small>
+                                                    {[
+                                                        getTrackedLabel(
+                                                            item.id
+                                                        ),
+                                                        item.developer,
+                                                    ]
+                                                        .filter(Boolean)
+                                                        .join(', ')}
+                                                </small>
+                                            </span>
+                                            <span className={Styles.score}>
+                                                {formatScore(item.score)}{' '}
+                                                <i aria-hidden="true">★</i>
+                                            </span>
+                                        </a>
+                                    </li>
+                                ))}
+                            </ol>
+                        </Scroll>
                     )}
                 </Modal>
             )}

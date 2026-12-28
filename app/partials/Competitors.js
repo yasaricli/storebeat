@@ -1,5 +1,8 @@
 import Link from 'next/link';
 
+// Components
+import Scroll from '@/components/Scroll';
+
 // Partials
 import StoreCell from './StoreCell';
 
@@ -63,7 +66,7 @@ const Competitors = ({ apps, settings: { sort } }) => {
         <section className="card">
             <h2>{t.competitors.title}</h2>
             <p className={Styles.hint}>{t.competitors.hint}</p>
-            <div className={Styles.scroll}>
+            <Scroll className={Styles.scroll}>
                 <table>
                     <thead>
                         <tr>
@@ -114,7 +117,7 @@ const Competitors = ({ apps, settings: { sort } }) => {
                         )}
                     </tbody>
                 </table>
-            </div>
+            </Scroll>
         </section>
     );
 };
