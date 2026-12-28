@@ -1,6 +1,7 @@
 const tr = {
     language: 'Dil',
     themes: { system: 'Tema: sistem', light: 'Tema: açık', dark: 'Tema: koyu' },
+    fullscreen: { enter: 'Tam ekran', exit: 'Tam ekrandan çık' },
     loading: 'Uygulamaların yükleniyor…',
     justNow: 'az önce',
     refresh: 'Yenile',

@@ -10,6 +10,9 @@ import { SiGithub } from 'react-icons/si';
 import AddAppDialog from '@/components/AddAppDialog';
 import Select from '@/components/Select';
 
+// Partials
+import FullscreenButton from './partials/FullscreenButton';
+
 // Hooks
 import useLang from '@/hooks/useLang';
 
@@ -147,6 +150,7 @@ const Shell = ({ children }) => {
                         >
                             <ThemeIcon size={17} aria-hidden="true" />
                         </button>
+                        <FullscreenButton />
                         <span className={Styles.lang}>
                             <Select
                                 label={t.language}

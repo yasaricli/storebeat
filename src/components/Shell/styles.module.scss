@@ -106,6 +106,10 @@
     .quiet span {
         display: none;
     }
+    // no room for it, and a phone's browser leaves little to hide
+    .fullscreen {
+        display: none;
+    }
     .lang {
         margin-right: 0;
     }

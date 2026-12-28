@@ -7,6 +7,7 @@ const en = {
         light: 'Theme: light',
         dark: 'Theme: dark',
     },
+    fullscreen: { enter: 'Full screen', exit: 'Leave full screen' },
     loading: 'Loading your apps…',
     justNow: 'just now',
     refresh: 'Refresh',

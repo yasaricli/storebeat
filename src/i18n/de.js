@@ -7,6 +7,7 @@ const de = {
         light: 'Design: Hell',
         dark: 'Design: Dunkel',
     },
+    fullscreen: { enter: 'Vollbild', exit: 'Vollbild beenden' },
     loading: 'Deine Apps werden geladen…',
     justNow: 'gerade eben',
     refresh: 'Aktualisieren',
