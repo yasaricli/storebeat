@@ -37,7 +37,6 @@ const FullscreenButton = () => {
             className={`${Styles.quiet} ${Styles.fullscreen}`}
             onClick={handleClick}
             aria-label={label}
-            title={label}
         >
             <Icon size={17} aria-hidden="true" />
         </button>

@@ -97,7 +97,6 @@ const Shell = ({ children }) => {
                         rel="noreferrer"
                         className={Styles.quiet}
                         aria-label={`GitHub, v${version}`}
-                        title="GitHub"
                     >
                         <SiGithub size={17} aria-hidden="true" />
                         <span>v{version}</span>
@@ -113,7 +112,6 @@ const Shell = ({ children }) => {
                                     onClick={refresh}
                                     disabled={isRefreshing}
                                     aria-label={t.refresh}
-                                    title={t.refresh}
                                 >
                                     <RefreshCw
                                         size={16}
@@ -132,7 +130,6 @@ const Shell = ({ children }) => {
                                     onClick={() => setIsEditing(!isEditing)}
                                     aria-pressed={isEditing}
                                     aria-label={t.layout.edit}
-                                    title={t.layout.edit}
                                 >
                                     <LayoutDashboard
                                         size={17}
@@ -146,7 +143,6 @@ const Shell = ({ children }) => {
                             className={Styles.quiet}
                             onClick={() => setTheme(nextTheme)}
                             aria-label={t.themes[theme]}
-                            title={t.themes[theme]}
                         >
                             <ThemeIcon size={17} aria-hidden="true" />
                         </button>

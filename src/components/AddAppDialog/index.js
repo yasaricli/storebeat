@@ -17,6 +17,7 @@ import Styles from '@/styles/dialog.module.scss';
 
 const EMPTY = { ios: '', android: '', competitor: false };
 
+// label: next to the plus; without one it is only a plus
 const AddAppDialog = ({ label }) => {
     const { t, errorText } = useLang();
     const add = useAppsStore((state) => state.add);
@@ -66,8 +67,13 @@ const AddAppDialog = ({ label }) => {
 
     return (
         <>
-            <button type="button" className="btnPrimary" onClick={handleOpen}>
-                <Plus size={16} aria-hidden="true" /> {label ?? t.add.button}
+            <button
+                type="button"
+                className="btnPrimary"
+                onClick={handleOpen}
+                aria-label={label ?? t.add.button}
+            >
+                <Plus size={18} aria-hidden="true" /> {label}
             </button>
 
             {isOpen && (

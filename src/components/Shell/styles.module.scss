@@ -5,6 +5,9 @@
 }
 
 .head {
+    // over the boxes, for the names of the buttons
+    position: relative;
+    z-index: 4;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -62,6 +65,55 @@
     }
 }
 
+// the names of the buttons, most of which are only an icon
+.brand > [aria-label],
+.actions > [aria-label] {
+    position: relative;
+
+    &::after {
+        content: attr(aria-label);
+        position: absolute;
+        top: calc(100% + 6px);
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 5px 10px;
+        border-radius: 8px;
+        background: var(--text);
+        color: var(--bg);
+        font-size: 13px;
+        font-weight: 500;
+        line-height: 1.4;
+        white-space: nowrap;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
+    // the last one ends at the edge of the page
+    &:last-child::after {
+        right: 0;
+        left: auto;
+        transform: none;
+    }
+    &:focus-visible::after {
+        opacity: 1;
+        visibility: visible;
+    }
+    // a tap would leave it open
+    @media (hover: hover) {
+        &:hover::after {
+            opacity: 1;
+            visibility: visible;
+            transition: opacity 0.15s 0.3s;
+        }
+    }
+}
+
+.actions > :global(.btnPrimary) {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+}
+
 .lang {
     margin-right: 8px;
 
@@ -112,11 +164,5 @@
     }
     .lang {
         margin-right: 0;
-    }
-    // only its plus, so the header stays one row; the text is still there for screen readers
-    .actions > :global(.btnPrimary) {
-        gap: 0;
-        padding: 0 12px;
-        font-size: 0;
     }
 }
