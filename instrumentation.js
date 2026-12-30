@@ -7,10 +7,12 @@ export const register = async () => {
 
     const { refreshAll } = await import('./lib/apps.js');
     const { refreshRanks } = await import('./lib/ranks.js');
+    const { sendDigest } = await import('./lib/digest.js');
 
     const run = () =>
         refreshAll()
             .then(refreshRanks)
+            .then(sendDigest)
             .catch((err) => console.error('refresh failed:', err));
 
     run();
