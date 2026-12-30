@@ -100,9 +100,14 @@ const Shell = ({ children }) => {
                 )}
             </header>
             {lang && error && (
-                <p className={Styles.error} role="alert">
+                <div className={Styles.error} role="alert">
                     {errorText(error)}
-                </p>
+                    {!isLoaded && (
+                        <button type="button" className="btn" onClick={load}>
+                            {t.retry}
+                        </button>
+                    )}
+                </div>
             )}
             {lang &&
                 (isLoaded

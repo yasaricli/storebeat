@@ -5,7 +5,7 @@ const request = async (url, options) => {
     const res = await fetch(url, options);
     const body = res.status === 204 ? null : await res.json().catch(() => null);
 
-    if (!res.ok) throw new Error(body?.error);
+    if (!res.ok) throw new Error(body?.error || 'unknown');
 
     return body;
 };
@@ -18,6 +18,9 @@ const useAppsStore = create((set, get) => ({
     error: '',
 
     load: async () => {
+        // a new try shows as loading again
+        if (!get().isLoaded) set({ error: '' });
+
         try {
             set({
                 apps: await request('/api/apps'),
@@ -45,7 +48,7 @@ const useAppsStore = create((set, get) => ({
         }
     },
 
-    // links: { ios, android, competitor }; throws so the dialog can show what's wrong
+    // links: { ios, android, country, competitor }; throws so the dialog can show what's wrong
     add: async (links) => {
         await request('/api/apps', {
             method: 'POST',
@@ -56,7 +59,7 @@ const useAppsStore = create((set, get) => ({
         await get().load();
     },
 
-    // change: { category } or { note }; review: one from getReviews
+    // change: { category }, { note } or { handled }; review: one from getReviews
     mark: async ({ appId, store, id }, change) => {
         try {
             const saved = await request(`/api/apps/${appId}/reviews`, {
@@ -88,7 +91,7 @@ const useAppsStore = create((set, get) => ({
 
             return true;
         } catch (err) {
-            set({ error: err.message || 'unknown' });
+            set({ error: err.message });
 
             return false;
         }
@@ -124,7 +127,7 @@ const useAppsStore = create((set, get) => ({
                 error: '',
             });
         } catch (err) {
-            set({ error: err.message || 'unknown' });
+            set({ error: err.message });
         }
     },
 
