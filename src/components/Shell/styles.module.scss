@@ -16,19 +16,6 @@
     padding: 16px 0;
 }
 
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-
-    // no room for it on small screens, the header would take two rows
-    @media (max-width: 780px) {
-        a + a {
-            display: none;
-        }
-    }
-}
-
 .logo {
     display: flex;
     align-items: center;
@@ -66,7 +53,6 @@
 }
 
 // the names of the buttons, most of which are only an icon
-.brand > [aria-label],
 .actions > [aria-label] {
     position: relative;
 
@@ -74,8 +60,8 @@
         content: attr(aria-label);
         position: absolute;
         top: calc(100% + 6px);
-        left: 50%;
-        transform: translateX(-50%);
+        // to the left, the page ends on the other side
+        right: 0;
         padding: 5px 10px;
         border-radius: 8px;
         background: var(--text);
@@ -87,12 +73,6 @@
         opacity: 0;
         visibility: hidden;
         pointer-events: none;
-    }
-    // the last one ends at the edge of the page
-    &:last-child::after {
-        right: 0;
-        left: auto;
-        transform: none;
     }
     &:focus-visible::after {
         opacity: 1;
@@ -111,22 +91,76 @@
 .actions > :global(.btnPrimary) {
     width: 38px;
     height: 38px;
+    margin-left: 6px;
     padding: 0;
 }
 
-.lang {
-    margin-right: 8px;
+// a newer Storebeat is out
+.quiet[data-update]::before {
+    content: '';
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--ios);
+}
 
-    select {
-        padding: 0 32px 0 11px;
-        border-color: transparent;
-        background: none;
+.setting {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 16px;
+
+    > span {
         color: var(--text-2);
+        font-size: 14px;
     }
-    select:hover,
-    select:open {
-        border-color: transparent;
-        background: var(--card);
+    // without the room tabs keep for a scrollbar, in line with the name
+    > span + div {
+        margin-block: -4px -8px;
+    }
+}
+
+.settingButtons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    button {
+        flex: 1;
+    }
+}
+
+.update {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: var(--sunken);
+    font-size: 14px;
+
+    strong {
+        flex: 1 1 100%;
+    }
+    a {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+}
+
+.about {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 8px;
+    color: var(--text-2);
+    font-size: 13px;
+
+    &:hover {
         color: var(--text);
     }
 }
@@ -157,12 +191,5 @@
     }
     .quiet span {
         display: none;
-    }
-    // no room for it, and a phone's browser leaves little to hide
-    .fullscreen {
-        display: none;
-    }
-    .lang {
-        margin-right: 0;
     }
 }

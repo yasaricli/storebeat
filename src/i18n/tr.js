@@ -1,6 +1,12 @@
 const tr = {
     language: 'Dil',
-    themes: { system: 'Tema: sistem', light: 'Tema: açık', dark: 'Tema: koyu' },
+    theme: 'Tema',
+    themes: { system: 'Sistem', light: 'Açık', dark: 'Koyu' },
+    update: {
+        available: (latest) => `${latest} sürümü çıktı`,
+        news: 'Yenilikleri gör',
+        how: 'Nasıl güncellenir',
+    },
     fullscreen: { enter: 'Tam ekran', exit: 'Tam ekrandan çık' },
     loading: 'Uygulamaların yükleniyor…',
     justNow: 'az önce',

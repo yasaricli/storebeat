@@ -2,10 +2,12 @@ const n = (count, one, many) => (count === 1 ? one : many);
 
 const de = {
     language: 'Sprache',
-    themes: {
-        system: 'Design: System',
-        light: 'Design: Hell',
-        dark: 'Design: Dunkel',
+    theme: 'Design',
+    themes: { system: 'System', light: 'Hell', dark: 'Dunkel' },
+    update: {
+        available: (latest) => `Version ${latest} ist da`,
+        news: 'Neuigkeiten ansehen',
+        how: 'So aktualisierst du',
     },
     fullscreen: { enter: 'Vollbild', exit: 'Vollbild beenden' },
     loading: 'Deine Apps werden geladen…',
