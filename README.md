@@ -28,7 +28,8 @@ Ratings, reviews and releases of your apps on the App Store and Google Play, on 
 - **Take it with you**: the reviews you filtered as a CSV file for Excel or Sheets
 - **Your layout**: move the boxes and set each one up, saved in your browser
 - **Messages**: new low reviews, new versions, big moves in search and what competitors change, to Telegram or Slack (optional)
-- English, Turkish and German; light, dark or the system's theme
+- **Weekly summary**: every Monday morning the rating, new reviews, top complaint and ranking moves of each app, to the same Telegram or Slack
+- **Settings**: English, Turkish and German; light, dark or the system's theme; full screen. A dot on the button tells when a new version of Storebeat is out
 
 ![Reviews with categories and a note](docs/reviews.png)
 
@@ -109,11 +110,14 @@ Copy [`.env.example`](.env.example) to `.env` and fill in Telegram, Slack or bot
 docker exec storebeat node -e "import('./lib/notify.js').then((n) => n.notify('Storebeat is connected'))"
 ```
 
+The weekly summary goes out on Mondays at 6:00 on the server's clock, or at the next check when Storebeat was off, starting with the first Monday after you install it. Docker containers are on UTC; add `TZ=Europe/Istanbul` to `.env` to use your own time zone.
+
 ## Good to know
 
 - The stores are read every hour while Storebeat runs. The refresh button reads them right away. Rankings and ratings by country are read once a day; opening a category list reads that ranking again.
 - Ratings and reviews come from the country in the link, for example `apps.apple.com/de/…` or `…&gl=de`. Without one it is Turkey.
 - History starts on the day you add an app.
+- To tell you about new versions, Storebeat asks GitHub for its latest release a few times a day while you use it. Nothing about you or your apps is sent.
 - Apple doesn't publish developer replies, so replies only show for Google Play.
 - Some of this is read from public store pages and can stop working when the stores change them.
 
