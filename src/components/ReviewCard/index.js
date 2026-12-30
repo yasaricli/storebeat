@@ -15,6 +15,7 @@ import {
 
 // Components
 import LongText from '@/components/LongText';
+import ReviewActions from '@/components/ReviewActions';
 import Select from '@/components/Select';
 import ShareReview from '@/components/ShareReview';
 import Stars from '@/components/Stars';
@@ -195,6 +196,9 @@ const ReviewCard = ({ review, showApp, lines = 6 }) => {
                         <StickyNote size={15} aria-hidden="true" />{' '}
                         {t.reviews.addNote}
                     </button>
+                )}
+                {!review.isCompetitor && review.score < 4 && (
+                    <ReviewActions review={review} />
                 )}
             </footer>
         </li>

@@ -44,13 +44,25 @@ export const getReviews = (apps) =>
                     ...review,
                     ...getCategory(review),
                     store: store.key,
+                    storeId: store.link.id,
                     appId: app.id,
+                    isCompetitor: app.competitor,
                     app: getIdentity(app).name,
                     icon: getIdentity(app).icon,
                 }))
             )
         )
         .sort((a, b) => b.date.localeCompare(a.date));
+
+// Where the owner answers a review. Google's address of an app needs the
+// number of the account, so that one opens the list of apps
+export const getConsole = ({ store, storeId }) =>
+    store === 'ios'
+        ? {
+              name: 'App Store Connect',
+              url: `https://appstoreconnect.apple.com/apps/${storeId}`,
+          }
+        : { name: 'Play Console', url: 'https://play.google.com/console' };
 
 // average weighted by how many people rated on each store; null without ratings
 export const getAverage = (stores) => {

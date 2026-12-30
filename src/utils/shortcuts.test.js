@@ -11,6 +11,7 @@ import {
     getBeatAt,
     getChanges,
     getReleases,
+    getConsole,
     getReviews,
     getVersionStats,
 } from './shortcuts.js';
@@ -22,6 +23,7 @@ const entry = (date, ratings, score) => ({
     score,
     version: '1',
 });
+const link = { id: '1' };
 const store = {
     ratings: 130,
     score: 4.1,
@@ -101,9 +103,10 @@ const app = {
     stores: {
         ios: {
             name: 'A',
+            link,
             reviews: [review('1.9', 5), review('1.10', 1), review(null, 5)],
         },
-        android: { reviews: [review('1.10', 2)] },
+        android: { link, reviews: [review('1.10', 2)] },
     },
 };
 assert.deepEqual(
@@ -126,6 +129,7 @@ const filed = getReviews([
     {
         stores: {
             ios: {
+                link,
                 reviews: [marked('a', 'bug'), marked('b', null), marked('c')],
             },
         },
@@ -253,5 +257,11 @@ assert.deepEqual(diffLines('a\n\nb', 'b\n c '), {
     removed: ['a'],
     added: ['c'],
 });
+
+assert.equal(
+    getConsole({ store: 'ios', storeId: '7' }).url,
+    'https://appstoreconnect.apple.com/apps/7'
+);
+assert.equal(getConsole({ store: 'android' }).name, 'Play Console');
 
 console.log('shortcuts ok');

@@ -1,5 +1,10 @@
+import { useState } from 'react';
+import { Maximize2 } from 'lucide-react';
+
 // Components
 import LongText from '@/components/LongText';
+import ReviewActions from '@/components/ReviewActions';
+import ReviewsDialog from '@/components/ReviewsDialog';
 import Scroll from '@/components/Scroll';
 import ShareReview from '@/components/ShareReview';
 import Stars from '@/components/Stars';
@@ -8,21 +13,27 @@ import StoreIcon from '@/components/StoreIcon';
 // Hooks
 import useLang from '@/hooks/useLang';
 
+// Store
+import useAppsStore from '@/store/useAppsStore';
+
 // Utils
 import { DAY } from '@/utils/shortcuts';
 
 // Styles
+import Actions from '@/components/ReviewActions/styles.module.scss';
 import Styles from '../styles.module.scss';
 
 const WANTED = {
-    bad: (review) => review.score <= 2 && !review.reply,
-    critical: (review) => review.score <= 3 && !review.reply,
+    bad: (review) => review.score <= 2 && !review.reply && !review.handled,
+    critical: (review) => review.score <= 3 && !review.reply && !review.handled,
     good: (review) => review.score >= 4,
 };
 
-// Recent low reviews nobody answered, or the best ones. tabs: picks the
+const getKey = (review) => review.store + review.id;
+
+// Recent low reviews nobody answered or ticked off, or the best ones. tabs: picks the
 // version; settings: { show, days, limit, version }. Apple doesn't publish
-// replies, so only Google Play ones can drop off early.
+// replies, so only Google Play ones can drop off by themselves.
 const Attention = ({
     reviews,
     showApp,
@@ -30,6 +41,14 @@ const Attention = ({
     settings: { show, days, limit, version },
 }) => {
     const { t, formatDate } = useLang();
+    const mark = useAppsStore((state) => state.mark);
+    // keys of the review in the dialog and of the one ticked off last
+    const [openKey, setOpenKey] = useState('');
+    const [handledKey, setHandledKey] = useState('');
+    const opened = reviews.find((review) => getKey(review) === openKey);
+    const handled = reviews.find(
+        (review) => getKey(review) === handledKey && review.handled
+    );
     const found = reviews.filter(
         (review) =>
             WANTED[show](review) &&
@@ -39,7 +58,7 @@ const Attention = ({
     const good = show === 'good';
 
     return (
-        <section className="card">
+        <section className={`card ${Styles.attention}`}>
             <h2>
                 {good ? t.attention.goodTitle : t.attention.title}{' '}
                 {!!found.length && (
@@ -50,13 +69,28 @@ const Attention = ({
             </h2>
             <p className={Styles.hint}>{t.attention.hints[show](days)}</p>
             {tabs}
+            {handled && (
+                <p className={Styles.undo} role="status">
+                    {t.attention.handled(handled.author)}
+                    {/* the row that had the focus is gone */}
+                    <button
+                        key={handledKey}
+                        type="button"
+                        className="btn"
+                        onClick={() => mark(handled, { handled: false })}
+                        autoFocus
+                    >
+                        {t.attention.undo}
+                    </button>
+                </p>
+            )}
             {!found.length && (
                 <p>{good ? t.reviews.noMatch : t.attention.none}</p>
             )}
-            <Scroll className="cardList">
+            <Scroll className={`cardList ${Styles.reviews}`}>
                 <ul className={Styles.rows}>
                     {found.slice(0, limit).map((review) => (
-                        <li key={review.store + review.id}>
+                        <li key={getKey(review)}>
                             <div className={Styles.meta}>
                                 <StoreIcon store={review.store} size={14} />
                                 <Stars score={review.score} size={14} />
@@ -84,6 +118,24 @@ const Attention = ({
                                     .filter(Boolean)
                                     .join(', ')}
                             </small>
+                            <div className={Styles.actions}>
+                                {!good && (
+                                    <ReviewActions
+                                        review={review}
+                                        onHandled={() =>
+                                            setHandledKey(getKey(review))
+                                        }
+                                    />
+                                )}
+                                <button
+                                    type="button"
+                                    className={Actions.action}
+                                    onClick={() => setOpenKey(getKey(review))}
+                                >
+                                    <Maximize2 size={14} aria-hidden="true" />{' '}
+                                    {t.attention.open}
+                                </button>
+                            </div>
                         </li>
                     ))}
                 </ul>
@@ -92,6 +144,13 @@ const Attention = ({
                 <p className={Styles.hint}>
                     {t.attention.more(found.length - limit)}
                 </p>
+            )}
+            {opened && (
+                <ReviewsDialog
+                    title={opened.app}
+                    reviews={[opened]}
+                    onClose={() => setOpenKey('')}
+                />
             )}
         </section>
     );

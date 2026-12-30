@@ -2,7 +2,8 @@
 import { markReview } from '@/lib/apps';
 import { parseMark } from '@/lib/marks';
 
-// { store, id, category?, note? }: files a review or puts a note on it
+// { store, id, category?, note?, handled? }: files a review, puts a note on it or
+// ticks it off
 export const PATCH = async (req, { params }) => {
     const { id } = await params;
     const body = (await req.json().catch(() => null)) ?? {};

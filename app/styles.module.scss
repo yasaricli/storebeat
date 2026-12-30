@@ -162,6 +162,17 @@
     }
 }
 
+// taller than other lists: each review has its buttons under it
+.attention > .reviews {
+    @media (min-width: 860px) {
+        max-height: 480px;
+    }
+
+    + .hint {
+        margin: 12px 0 0;
+    }
+}
+
 .meta {
     display: flex;
     align-items: center;
@@ -170,6 +181,40 @@
         margin-left: auto;
         color: var(--text-2);
         font-size: 13px;
+    }
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    // the names in the buttons start where the text does
+    margin: 4px 0 0 -12px;
+}
+
+.undo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+    padding: 8px 8px 8px 14px;
+    border-radius: 12px;
+    background: var(--sunken);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+// as long as the row it is in leaves room for
+.changes {
+    display: flex;
+    flex-direction: column;
+
+    @media (min-width: 860px) {
+        > .fill {
+            flex: 1 0 380px;
+            height: 0;
+            max-height: none;
+        }
     }
 }
 
