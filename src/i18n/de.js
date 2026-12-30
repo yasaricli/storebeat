@@ -16,6 +16,7 @@ const de = {
     refreshing: 'Wird aktualisiert…',
     cancel: 'Abbrechen',
     close: 'Schließen',
+    retry: 'Noch einmal versuchen',
     both: {
         stores: 'Beide Stores',
         stars: 'Alle Sterne',
@@ -91,6 +92,9 @@ const de = {
     },
 
     add: {
+        country: 'Land',
+        countryHint:
+            'Der Link nennt keins. Bewertungen, Rezensionen und Platzierungen kommen aus dem Store dieses Landes.',
         button: 'App hinzufügen',
         first: 'Erste App hinzufügen',
         title: 'App hinzufügen',
@@ -116,6 +120,9 @@ const de = {
     },
 
     attention: {
+        handled: (author) => `Rezension von ${author} als erledigt markiert.`,
+        undo: 'Rückgängig',
+        open: 'Details',
         title: 'Braucht Aufmerksamkeit',
         goodTitle: 'Beste Rezensionen',
         hints: {
@@ -182,6 +189,9 @@ const de = {
     share: { title: 'Rezension teilen', download: 'Bild herunterladen' },
 
     reviews: {
+        handled: 'Erledigt',
+        answer: 'Antworten',
+        replyIn: (name) => `Antworten in ${name}`,
         download: 'Als CSV herunterladen',
         columns: [
             'Datum',
@@ -376,6 +386,7 @@ const de = {
     errors: {
         unknown: 'Etwas ist schiefgelaufen, versuch es noch einmal.',
         no_link: 'Füge mindestens einen Store-Link hinzu.',
+        no_country: 'Wähle das Land des Stores.',
         invalid_ios: 'Das ist kein gültiger App-Store-Link.',
         invalid_android: 'Das ist kein gültiger Google-Play-Link.',
         not_found_ios: 'Im App Store dieses Landes nicht gefunden.',

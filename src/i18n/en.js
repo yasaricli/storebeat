@@ -16,6 +16,7 @@ const en = {
     refreshing: 'Refreshing…',
     cancel: 'Cancel',
     close: 'Close',
+    retry: 'Try again',
     both: {
         stores: 'Both stores',
         stars: 'All stars',
@@ -90,6 +91,9 @@ const en = {
     },
 
     add: {
+        country: 'Country',
+        countryHint:
+            "The link doesn't name one. Ratings, reviews and rankings come from this country's store.",
         button: 'Add app',
         first: 'Add your first app',
         title: 'Add an app',
@@ -114,6 +118,9 @@ const en = {
     },
 
     attention: {
+        handled: (author) => `Marked the review by ${author} as handled.`,
+        undo: 'Undo',
+        open: 'Details',
         title: 'Needs attention',
         goodTitle: 'Best reviews',
         hints: {
@@ -177,6 +184,9 @@ const en = {
     share: { title: 'Share review', download: 'Download picture' },
 
     reviews: {
+        handled: 'Handled',
+        answer: 'Reply',
+        replyIn: (name) => `Reply in ${name}`,
         download: 'Download as CSV',
         columns: [
             'Date',
@@ -369,6 +379,7 @@ const en = {
     errors: {
         unknown: 'Something went wrong, try again.',
         no_link: 'Add at least one store link.',
+        no_country: 'Pick the country of the store.',
         invalid_ios: "That's not a valid App Store link.",
         invalid_android: "That's not a valid Google Play link.",
         not_found_ios: "Not found on the App Store in this link's country.",

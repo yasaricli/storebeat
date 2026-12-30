@@ -91,6 +91,26 @@
     }
 }
 
+.country {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    font-size: 13px;
+    font-weight: 550;
+
+    > span:first-child {
+        flex: 1 1 200px;
+    }
+    small {
+        display: block;
+        color: var(--text-2);
+        font-size: 13px;
+        font-weight: 400;
+    }
+}
+
 .hint,
 .error {
     color: var(--text-2);

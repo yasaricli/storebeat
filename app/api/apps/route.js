@@ -1,13 +1,14 @@
 // Utils
 import { addApp } from '@/lib/apps';
 import { readApps } from '@/lib/db';
-import { parseLink } from '@/lib/links';
+import { COUNTRIES, parseLink } from '@/lib/links';
 
 export const dynamic = 'force-dynamic';
 
 export const GET = async () => Response.json(await readApps());
 
-// { ios?, android?, competitor? }: store links, at least one
+// { ios?, android?, country?, competitor? }: store links, at least one; country:
+// for a link that doesn't name one
 export const POST = async (req) => {
     const body = (await req.json().catch(() => null)) ?? {};
     const links = [];
@@ -24,7 +25,11 @@ export const POST = async (req) => {
             );
         }
 
-        links.push(link);
+        if (!link.country && !COUNTRIES.includes(body.country)) {
+            return Response.json({ error: 'no_country' }, { status: 400 });
+        }
+
+        links.push({ ...link, country: link.country ?? body.country });
     }
 
     if (!links.length) {

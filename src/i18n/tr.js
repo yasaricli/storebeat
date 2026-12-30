@@ -14,6 +14,7 @@ const tr = {
     refreshing: 'Yenileniyor…',
     cancel: 'Vazgeç',
     close: 'Kapat',
+    retry: 'Tekrar dene',
     both: {
         stores: 'İki mağaza',
         stars: 'Tüm puanlar',
@@ -88,6 +89,9 @@ const tr = {
     },
 
     add: {
+        country: 'Ülke',
+        countryHint:
+            'Linkte ülke yazmıyor. Puanlar, yorumlar ve sıralamalar bu ülkenin mağazasından gelir.',
         button: 'Uygulama ekle',
         first: 'İlk uygulamanı ekle',
         title: 'Uygulama ekle',
@@ -113,6 +117,9 @@ const tr = {
     },
 
     attention: {
+        handled: (author) => `Halledildi: ${author}`,
+        undo: 'Geri al',
+        open: 'Detay',
         title: 'İlgilenmen gerekenler',
         goodTitle: 'En iyi yorumlar',
         hints: {
@@ -175,6 +182,9 @@ const tr = {
     share: { title: 'Yorumu paylaş', download: 'Resmi indir' },
 
     reviews: {
+        handled: 'Hallettim',
+        answer: 'Cevapla',
+        replyIn: (name) => `Cevapla: ${name}`,
         download: 'CSV olarak indir',
         columns: [
             'Tarih',
@@ -362,6 +372,7 @@ const tr = {
     errors: {
         unknown: 'Bir şeyler ters gitti, tekrar dene.',
         no_link: 'En az bir mağaza linki ekle.',
+        no_country: 'Mağazanın ülkesini seç.',
         invalid_ios: 'Bu geçerli bir App Store linki değil.',
         invalid_android: 'Bu geçerli bir Google Play linki değil.',
         not_found_ios: "Linkteki ülkenin App Store'unda bulunamadı.",
