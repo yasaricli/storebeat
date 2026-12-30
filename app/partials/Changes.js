@@ -26,10 +26,10 @@ const Changes = ({ apps, settings: { days } }) => {
     );
 
     return (
-        <section className="card">
+        <section className={`card ${Styles.changes}`}>
             <h2>{t.changes.title(Number(days))}</h2>
             <p className={Styles.hint}>{t.changes.hint}</p>
-            <Scroll className="cardList">
+            <Scroll className={`cardList ${Styles.fill}`}>
                 <ul className={Styles.rows}>
                     {rows.map((row) => (
                         <li key={row.link.id} className={Styles.change}>

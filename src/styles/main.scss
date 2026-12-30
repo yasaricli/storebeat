@@ -131,6 +131,38 @@ img {
     @media (min-width: 860px) {
         max-height: 380px;
     }
+
+    // a cut list has to look cut, so its bar stays in sight
+    .os-scrollbar-vertical.os-scrollbar-visible {
+        opacity: 1;
+        visibility: visible;
+    }
+    // and it fades out until its end is reached; without anything to scroll there is no fade
+    @supports (animation-timeline: scroll()) {
+        [data-overlayscrollbars-viewport] {
+            mask-image: linear-gradient(
+                #000 calc(100% - var(--fade)),
+                transparent
+            );
+            animation: fade-end linear;
+            animation-timeline: scroll(self);
+        }
+    }
+}
+
+@property --fade {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 0px;
+}
+@keyframes fade-end {
+    0%,
+    90% {
+        --fade: 56px;
+    }
+    100% {
+        --fade: 0px;
+    }
 }
 
 // the scrollbars of the Scroll component; two classes, because the package's own styles load later
