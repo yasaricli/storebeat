@@ -15,7 +15,7 @@ Ratings, reviews and releases of your apps on the App Store and Google Play, on 
 - **Reviews you can work with**: search, filter by store, stars or version, add your own notes. Each one gets a category from its words, which you can correct
 - **Share a review**: any review as a picture to download, with its stars, author, date, version and store
 - **Version by version**: the average of the reviews for each version, one click from the reviews themselves
-- **Needs attention**: recent low reviews nobody answered
+- **Needs attention**: recent low reviews nobody answered; tick them off as handled or go straight to App Store Connect or Play Console to reply
 - **What people complain about**: low reviews by category, next to the period before
 - **Version report card**: the newest version next to the one before, with rating, complaints and category place
 - **Rating goal**: how many 5 star ratings it takes to get where you want
@@ -115,7 +115,7 @@ The weekly summary goes out on Mondays at 6:00 on the server's clock, or at the 
 ## Good to know
 
 - The stores are read every hour while Storebeat runs. The refresh button reads them right away. Rankings and ratings by country are read once a day; opening a category list reads that ranking again.
-- Ratings and reviews come from the country in the link, for example `apps.apple.com/de/…` or `…&gl=de`. Without one it is Turkey.
+- Ratings and reviews come from the country in the link, for example `apps.apple.com/de/…` or `…&gl=de`. When a link has none, you pick the country as you add it.
 - History starts on the day you add an app.
 - To tell you about new versions, Storebeat asks GitHub for its latest release a few times a day while you use it. Nothing about you or your apps is sent.
 - Apple doesn't publish developer replies, so replies only show for Google Play.
